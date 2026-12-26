@@ -2,7 +2,7 @@
 
 Imagine you have a magical **video-posting robot** that helps your friends put videos on YouTube without forgetting anything.
 
-This guide explains **every single one of the 114 boxes (nodes)** in [templates/youtube_auto_publisher_plain_tg.json](file:///n:/MYPROJECTS/YTAUTOMATION/yt-n8n-automation/templates/youtube_auto_publisher_plain_tg.json):
+This guide explains **every single one of the 114 boxes (nodes)** in [youtube_auto_publisher_all_in_one.json](./youtube_auto_publisher_all_in_one.json):
 - **What it does** (like telling a 5-year-old a story!)
 - **How to create it** (which box to click in n8n + the simple thing to type in)
 

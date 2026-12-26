@@ -8,13 +8,13 @@
         "width": 1280,
         "color": 5
       },
-      "id": "b9b5429e-60d1-5b11-b161-79cbc173edaa",
+      "id": "2bb05a63-da91-4804-bfad-b0a57fd4e823",
       "name": "MASTER SETUP GUIDE",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         0,
-        -410
+        0
       ]
     },
     {
@@ -24,24 +24,24 @@
         "width": 1080,
         "color": 4
       },
-      "id": "6c73a603-ed95-5185-8d64-60f291b3596a",
+      "id": "537bfb7f-6bc6-4225-abda-e45960713261",
       "name": "Lane 0 - Data Table Setup",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         0,
-        -150
+        256
       ]
     },
     {
       "parameters": {},
-      "id": "3f4b61bd-62e3-5056-8605-d29a0216047f",
+      "id": "9382cbee-ec1a-4c1b-8c78-4ba010b824d0",
       "name": "Run Setup Once",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
         0,
-        40
+        448
       ]
     },
     {
@@ -52,86 +52,68 @@
         "columns": {
           "column": [
             {
-              "name": "submission_id",
-              "type": "string"
+              "name": "submission_id"
             },
             {
-              "name": "target_date",
-              "type": "string"
+              "name": "target_date"
             },
             {
-              "name": "target_time",
-              "type": "string"
+              "name": "target_time"
             },
             {
-              "name": "publish_at_iso",
-              "type": "string"
+              "name": "publish_at_iso"
             },
             {
-              "name": "title",
-              "type": "string"
+              "name": "title"
             },
             {
-              "name": "description",
-              "type": "string"
+              "name": "description"
             },
             {
-              "name": "tags_csv",
-              "type": "string"
+              "name": "tags_csv"
             },
             {
-              "name": "video_file_id",
-              "type": "string"
+              "name": "video_file_id"
             },
             {
-              "name": "thumb_file_id",
-              "type": "string"
+              "name": "thumb_file_id"
             },
             {
-              "name": "uploader",
-              "type": "string"
+              "name": "uploader"
             },
             {
-              "name": "status",
-              "type": "string"
+              "name": "status"
             },
             {
-              "name": "youtube_video_id",
-              "type": "string"
+              "name": "youtube_video_id"
             },
             {
               "name": "created_at",
               "type": "date"
             },
             {
-              "name": "video_format",
-              "type": "string"
+              "name": "video_format"
             },
             {
-              "name": "duration_sec",
-              "type": "string"
+              "name": "duration_sec"
             },
             {
-              "name": "resolution",
-              "type": "string"
+              "name": "resolution"
             },
             {
-              "name": "thumbnail_status",
-              "type": "string"
+              "name": "thumbnail_status"
             }
           ]
         },
-        "options": {
-          "reuseExistingTables": true
-        }
+        "options": {}
       },
-      "id": "d2e93788-8417-572f-9398-dde6509153fe",
+      "id": "e38c970f-04c6-440d-b4a6-92c668bf7e52",
       "name": "Create scheduled_videos",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        280,
-        40
+        288,
+        448
       ]
     },
     {
@@ -142,32 +124,25 @@
         "columns": {
           "column": [
             {
-              "name": "conflict_id",
-              "type": "string"
+              "name": "conflict_id"
             },
             {
-              "name": "target_date",
-              "type": "string"
+              "name": "target_date"
             },
             {
-              "name": "target_time",
-              "type": "string"
+              "name": "target_time"
             },
             {
-              "name": "candidate_ids_json",
-              "type": "string"
+              "name": "candidate_ids_json"
             },
             {
-              "name": "status",
-              "type": "string"
+              "name": "status"
             },
             {
-              "name": "telegram_message_id",
-              "type": "string"
+              "name": "telegram_message_id"
             },
             {
-              "name": "resolved_by",
-              "type": "string"
+              "name": "resolved_by"
             },
             {
               "name": "created_at",
@@ -175,17 +150,15 @@
             }
           ]
         },
-        "options": {
-          "reuseExistingTables": true
-        }
+        "options": {}
       },
-      "id": "8991904e-5424-502d-b8cd-e64f7c26805b",
+      "id": "64bec5e2-9ff7-41d7-a417-c0d214994d39",
       "name": "Create pending_conflicts",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
         560,
-        40
+        448
       ]
     },
     {
@@ -196,22 +169,19 @@
         "columns": {
           "column": [
             {
-              "name": "update_id",
-              "type": "string"
+              "name": "update_id"
             }
           ]
         },
-        "options": {
-          "reuseExistingTables": true
-        }
+        "options": {}
       },
-      "id": "4b6758c2-d37f-59f8-a009-5f041d4c6722",
+      "id": "d2418591-a2bf-424c-bbff-776d000eb375",
       "name": "Create tg_seen_updates",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        840,
-        40
+        848,
+        448
       ]
     },
     {
@@ -238,16 +208,15 @@
             }
           ]
         },
-        "includeOtherFields": false,
         "options": {}
       },
-      "id": "f6d51665-f274-514c-bea1-083434782835",
+      "id": "265915c3-61d2-4e0d-bc30-62d22654a051",
       "name": "Setup Complete Summary",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
         1120,
-        40
+        448
       ]
     },
     {
@@ -257,13 +226,13 @@
         "width": 1280,
         "color": 4
       },
-      "id": "6536edf6-3afc-52e1-8748-e05754e7690d",
+      "id": "d4ea9857-f243-41f5-96f9-148fbcaa039e",
       "name": "Lane 1 - WF1 Intake & AI",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         0,
-        450
+        864
       ]
     },
     {
@@ -273,13 +242,13 @@
         "width": 720,
         "color": 6
       },
-      "id": "73c8f4b2-fd6d-5ea1-a249-02e941a600a4",
+      "id": "17d086c4-1854-4958-bc67-0e5dfc03af45",
       "name": "AI Model Notes",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1340,
-        450
+        1344,
+        864
       ]
     },
     {
@@ -287,18 +256,17 @@
         "httpMethod": "POST",
         "path": "yt-submit",
         "authentication": "headerAuth",
-        "responseMode": "onReceived",
         "options": {}
       },
-      "id": "8ec18483-7154-5b43-a85a-bdddcfc0deee",
+      "id": "96620e9a-904b-453c-9006-b5cda962e514",
       "name": "Google Form Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
         0,
-        850
+        1264
       ],
-      "webhookId": "d4c51f43-be82-552d-b257-44c9cb7380a0",
+      "webhookId": "6b136037-ebfc-54b0-a258-5a75414b3c5d",
       "credentials": {
         "httpHeaderAuth": {
           "id": "",
@@ -345,31 +313,30 @@
         "includeOtherFields": true,
         "options": {}
       },
-      "id": "2d41ad5f-797c-5b00-896d-d9294e6bc38c",
+      "id": "7b6ae81b-ff97-4231-a817-cd8dab02d445",
       "name": "WF1 Config",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        260,
-        850
+        256,
+        1264
       ]
     },
     {
       "parameters": {
         "jsCode": "const raw = $input.first().json || {};\nconst body = raw.body && typeof raw.body === 'object' ? raw.body : raw;\nconst fields = body.fields && typeof body.fields === 'object' ? body.fields : {};\nconst files = body.files && typeof body.files === 'object' ? body.files : {};\nconst cfg = $('WF1 Config').first().json;\n\nconst submissionId = String(body.submission_id || ('sub_' + Date.now())).trim();\nconst submittedAt = String(body.submitted_at || new Date().toISOString());\nconst respondentEmail = String(body.respondent_email || '').trim();\n\nconst videoTitle = String(fields.video_title || '').trim();\nconst uploadDate = String(fields.upload_date || '').trim();\nlet uploadTime = String(fields.upload_time || '').trim();\nif (/^\\d{1}:\\d{2}$/.test(uploadTime)) uploadTime = '0' + uploadTime;\nif (/^\\d{2}:\\d{2}:\\d{2}$/.test(uploadTime)) uploadTime = uploadTime.slice(0, 5);\n\nconst caption = String(fields.caption_description || '').trim();\nconst hashtagsTags = String(fields.hashtags_tags || '').trim();\nconst captionMode = String(fields.caption_handling_mode || 'Keep my wording').trim();\nconst videoType = String(fields.video_type || 'Auto-detect').trim();\nconst submittedBy = String(fields.submitted_by || respondentEmail || 'Unknown').trim();\n\nconst videos = Array.isArray(files.video_files) ? files.video_files : (files.video_file ? [files.video_file] : []);\nconst thumbs = Array.isArray(files.thumbnail_files) ? files.thumbnail_files : (files.thumbnail_file ? [files.thumbnail_file] : []);\n\nfunction isValidVideo(v) {\n  if (!v || !v.id) return false;\n  const mime = String(v.mime_type || v.mimeType || '').toLowerCase();\n  const name = String(v.name || '').toLowerCase();\n  return mime.startsWith('video/') || /\\.(mp4|mov|mkv)$/i.test(name);\n}\n\nconst validVideos = videos.filter(isValidVideo);\nconst primaryVideo = validVideos[0] || {};\nconst primaryThumb = thumbs[0] || {};\n\nconst nowUtcMs = Date.now();\nconst istOffsetMs = 5.5 * 60 * 60 * 1000;\nconst nowIst = new Date(nowUtcMs + istOffsetMs);\nconst pad = n => String(n).padStart(2, '0');\nconst currentIstIso = `${nowIst.getUTCFullYear()}-${pad(nowIst.getUTCMonth() + 1)}-${pad(nowIst.getUTCDate())}T${pad(nowIst.getUTCHours())}:${pad(nowIst.getUTCMinutes())}:00+05:30`;\n\nlet slotIsoIst = '';\nlet slotPassed = false;\nif (/^\\d{4}-\\d{2}-\\d{2}$/.test(uploadDate) && /^\\d{2}:\\d{2}$/.test(uploadTime)) {\n  slotIsoIst = `${uploadDate}T${uploadTime}:00+05:30`;\n  const slotMs = Date.parse(slotIsoIst);\n  if (!isNaN(slotMs) && slotMs <= nowUtcMs) slotPassed = true;\n}\n\nconst allTextBlank = !videoTitle && !caption && !hashtagsTags;\nconst combinedText = `${videoTitle}\\n${caption}\\n${hashtagsTags}`;\nconst hasShortsTag = /#shorts?\\b/i.test(combinedText);\n\nreturn [{\n  json: {\n    submission_id: submissionId,\n    submitted_at: submittedAt,\n    respondent_email: respondentEmail,\n    video_title: videoTitle,\n    target_date: uploadDate,\n    target_time: uploadTime,\n    caption_description: caption,\n    hashtags_tags: hashtagsTags,\n    caption_handling_mode: captionMode,\n    video_type: videoType,\n    submitted_by: submittedBy,\n    video_count: validVideos.length,\n    video_file_id: String(primaryVideo.id || ''),\n    video_file_name: String(primaryVideo.name || ''),\n    video_mime_type: String(primaryVideo.mime_type || primaryVideo.mimeType || ''),\n    thumb_file_id: String(primaryThumb.id || ''),\n    all_text_blank: allTextBlank,\n    has_shorts_tag: hasShortsTag,\n    current_ist_iso: currentIstIso,\n    slot_iso_ist: slotIsoIst,\n    slot_passed: slotPassed,\n    GROUP_CHAT_ID: cfg.GROUP_CHAT_ID,\n    ADMIN_USER_IDS: cfg.ADMIN_USER_IDS,\n    POSTED_FOLDER_ID: cfg.POSTED_FOLDER_ID,\n    DEFAULT_TIMEZONE: cfg.DEFAULT_TIMEZONE,\n    DEFAULT_CATEGORY_ID: cfg.DEFAULT_CATEGORY_ID,\n  }\n}];"
       },
-      "id": "cb877cf6-e4c6-534e-aecd-f92bddf32ab2",
+      "id": "cb206672-c6b0-49c2-91e1-3f736d8760e2",
       "name": "Extract Form Payload",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        520,
-        850
+        528,
+        1264
       ]
     },
     {
       "parameters": {
-        "resource": "row",
         "operation": "get",
         "dataTableId": {
           "__rl": true,
@@ -377,25 +344,24 @@
           "mode": "list",
           "cachedResultName": "scheduled_videos"
         },
-        "returnAll": false,
         "matchType": "allConditions",
         "filters": {
           "conditions": [
             {
               "keyName": "submission_id",
-              "condition": "eq",
-              "keyValue": "={{ $json.submission_id }}"
+              "keyValue": "={{ $json.submission_id }}",
+              "condition": "eq"
             }
           ]
         }
       },
-      "id": "bc6e28a8-f271-577f-923e-34bdb6cbefd1",
+      "id": "b87eb77c-a84d-4acd-ac6c-c6f293fc2344",
       "name": "Check Duplicate Submission",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        780,
-        850
+        784,
+        1264
       ],
       "alwaysOutputData": true
     },
@@ -424,75 +390,73 @@
         },
         "options": {}
       },
-      "id": "be6049da-ec37-5069-8a0a-b7d90004ac43",
+      "id": "6a12e86f-eae9-49bc-8938-1454e6f42f4b",
       "name": "Is Duplicate Submission?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
         1040,
-        850
+        1264
       ]
     },
     {
       "parameters": {},
-      "id": "ddbe81eb-e7c6-55fe-8b17-87e0b46dcc9f",
+      "id": "4435ec08-855c-4788-83d9-849064b769bc",
       "name": "Ignore Duplicate",
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        1300,
-        650
+        1296,
+        1056
       ]
     },
     {
       "parameters": {
-        "resource": "message",
-        "operation": "sendMessage",
         "chatId": "={{ $('WF1 Config').first().json.GROUP_CHAT_ID }}",
-        "text": "={{ '<b>Received Submission</b>\\nID: ' + $('Extract Form Payload').first().json.submission_id + '\\nTitle: ' + ($('Extract Form Payload').first().json.video_title || '(blank — AI will inspect)') + '\\nSlot: ' + $('Extract Form Payload').first().json.target_date + ' ' + $('Extract Form Payload').first().json.target_time + ' IST\\nBy: ' + $('Extract Form Payload').first().json.submitted_by }}",
+        "text": "={{ '<b>Got your video!</b>\\n' + 'Title: ' + ($('Extract Form Payload').first().json.video_title || 'No title yet — we will take a look') + '\\n' + 'Scheduled for: ' + $('Extract Form Payload').first().json.target_date + ' at ' + $('Extract Form Payload').first().json.target_time + ' IST\\n' + 'Sent by: ' + $('Extract Form Payload').first().json.submitted_by + '\\n\\n' + 'We are checking everything now and will update you shortly.' }}",
         "additionalFields": {
           "appendAttribution": false,
           "parse_mode": "HTML"
         }
       },
-      "id": "38144568-4833-507b-ae0f-354bd6176929",
+      "id": "5233569e-f20c-4313-8452-504b6c17be80",
       "name": "Telegram: Received",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1300,
-        850
+        1296,
+        1264
       ],
+      "webhookId": "342590e3-7fdb-5414-8a91-e2644ffc3ba1",
       "credentials": {
         "telegramApi": {
           "id": "",
-          "name": "Telegram Bot API (REPLACE)"
+          "name": "Telegram BOT API (REPLACE)"
         }
       }
     },
     {
       "parameters": {
-        "method": "GET",
         "url": "=https://www.googleapis.com/drive/v3/files/{{ encodeURIComponent($('Extract Form Payload').first().json.video_file_id) }}?fields=id,name,mimeType,size,videoMediaMetadata",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "googleDriveOAuth2Api",
         "options": {}
       },
-      "id": "87da7c43-8bff-532f-8cf7-f2c358bd66b3",
+      "id": "dd78f048-1c22-4aed-b577-7e4db967b123",
       "name": "Get Drive Video Metadata",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1560,
-        850
+        1568,
+        1264
       ],
-      "onError": "continueRegularOutput",
       "credentials": {
         "googleDriveOAuth2Api": {
           "id": "",
-          "name": "Google Drive OAuth2 API (REPLACE)"
+          "name": "Google Drive account 2 (REPLACE)"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -519,55 +483,53 @@
         },
         "options": {}
       },
-      "id": "58b71293-30db-59df-994f-a6dba7a5eb79",
+      "id": "36495bf5-03ee-4468-a917-40b42a7997fe",
       "name": "Has Thumbnail for Check?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1820,
-        850
+        1824,
+        1264
       ]
     },
     {
       "parameters": {
-        "method": "GET",
         "url": "=https://www.googleapis.com/drive/v3/files/{{ encodeURIComponent($('Extract Form Payload').first().json.thumb_file_id) }}?fields=id,name,mimeType,imageMediaMetadata",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "googleDriveOAuth2Api",
         "options": {}
       },
-      "id": "becedafa-e4d2-5f5c-95f1-745316a36bb7",
+      "id": "73a97857-2ecb-410d-a652-e2ca6a9b40f7",
       "name": "Get Drive Thumb Metadata",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
         2080,
-        650
+        1056
       ],
-      "onError": "continueRegularOutput",
       "credentials": {
         "googleDriveOAuth2Api": {
           "id": "",
-          "name": "Google Drive OAuth2 API (REPLACE)"
+          "name": "Google Drive account 2 (REPLACE)"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
-        "jsCode": "const sub = $('Extract Form Payload').first().json;\nlet driveVid = {};\ntry { driveVid = $('Get Drive Video Metadata').first().json || {}; } catch (e) {}\nlet driveThumb = {};\ntry {\n  if (sub.thumb_file_id) driveThumb = $('Get Drive Thumb Metadata').first().json || {};\n} catch (e) {}\n\nconst vmm = driveVid.videoMediaMetadata || null;\nconst width = vmm && vmm.width ? Number(vmm.width) : 0;\nconst height = vmm && vmm.height ? Number(vmm.height) : 0;\nconst durationMillis = vmm && vmm.durationMillis ? Number(vmm.durationMillis) : 0;\nconst durationSec = durationMillis > 0 ? Math.round((durationMillis / 1000) * 10) / 10 : null;\nconst resolution = width > 0 && height > 0 ? `${width}x${height}` : '';\n\nconst warnings = [];\nlet videoFormat = 'unknown';\nlet nearLimitWarning = false;\nlet formatMismatch = false;\nlet shortsTagConflict = false;\nlet thumbOrientationNote = '';\n\nconst explicitType = String(sub.video_type || 'Auto-detect').toLowerCase();\nconst isExplicitShort = explicitType.includes('short');\nconst isExplicitNormal = explicitType.includes('normal');\n\nif (width > 0 && height > 0 && durationSec !== null) {\n  const isVerticalOrSquare = width <= height;\n  if (isVerticalOrSquare && durationSec <= 180) {\n    videoFormat = 'short';\n  } else if (isVerticalOrSquare && durationSec > 180) {\n    videoFormat = 'borderline_short';\n    warnings.push(`Vertical video is ${durationSec}s (>180s), so YouTube will likely publish it as a normal video instead of a Short.`);\n  } else {\n    videoFormat = 'normal';\n  }\n\n  if (isVerticalOrSquare && durationSec >= 178 && durationSec <= 185) {\n    nearLimitWarning = true;\n    warnings.push(`Duration (${durationSec}s) is near the 180s Shorts limit — encoding rounding may affect classification.`);\n  }\n\n  if (isExplicitShort && (width > height || durationSec > 180)) {\n    formatMismatch = true;\n    warnings.push(`Creator chose \"YouTube Short\", but file metadata is ${resolution} (${durationSec}s).`);\n  }\n} else {\n  if (isExplicitShort) {\n    videoFormat = 'short';\n    warnings.push('Drive videoMediaMetadata not populated yet; using explicit \"YouTube Short\" choice.');\n  } else if (isExplicitNormal) {\n    videoFormat = 'normal';\n    warnings.push('Drive videoMediaMetadata not populated yet; using explicit \"Normal Video\" choice.');\n  } else {\n    videoFormat = 'unknown';\n    warnings.push('Drive videoMediaMetadata unavailable; format set to unknown (will use safe 180s wait).');\n  }\n}\n\nconst keepMode = String(sub.caption_handling_mode || '').toLowerCase().includes('keep');\nif (sub.has_shorts_tag && (videoFormat === 'normal' || videoFormat === 'borderline_short')) {\n  if (keepMode) {\n    shortsTagConflict = true;\n    warnings.push('#shorts tag found on a non-Short video while \"Keep my wording\" is active — needs confirmation before publishing.');\n  } else {\n    warnings.push('Removed #shorts tag automatically because video is not a YouTube Short.');\n  }\n}\n\nconst imm = driveThumb.imageMediaMetadata || null;\nif (imm && imm.width && imm.height) {\n  const tw = Number(imm.width);\n  const th = Number(imm.height);\n  if (videoFormat === 'short' && tw > th) {\n    thumbOrientationNote = `Landscape thumbnail (${tw}x${th}) attached to a vertical Short — upload continues normally.`;\n    warnings.push(thumbOrientationNote);\n  } else if (videoFormat === 'normal' && tw < th) {\n    thumbOrientationNote = `Vertical thumbnail (${tw}x${th}) attached to a landscape video — upload continues normally.`;\n    warnings.push(thumbOrientationNote);\n  }\n}\n\nfunction fmtDur(sec) {\n  if (sec === null || isNaN(sec)) return '';\n  const total = Math.round(sec);\n  const m = Math.floor(total / 60);\n  const s = String(total % 60).padStart(2, '0');\n  return `${m}:${s}`;\n}\n\nconst durLabel = fmtDur(durationSec);\nconst formatBadge =\n  videoFormat === 'short' ? `[SHORT${durLabel ? ' • ' + durLabel : ''}]` :\n  videoFormat === 'normal' ? `[VIDEO${durLabel ? ' • ' + durLabel : ''}]` :\n  `[FORMAT CHECK${durLabel ? ' • ' + durLabel : ''}]`;\n\nconst recommendedUrlPrefix = videoFormat === 'short'\n  ? 'https://youtube.com/shorts/'\n  : 'https://youtu.be/';\n\nreturn [{\n  json: {\n    ...sub,\n    video_format: videoFormat,\n    duration_sec: durationSec === null ? '' : String(durationSec),\n    duration_label: durLabel,\n    resolution,\n    near_limit_warning: nearLimitWarning,\n    format_mismatch: formatMismatch,\n    shorts_tag_conflict: shortsTagConflict,\n    thumbnail_orientation_note: thumbOrientationNote,\n    format_warnings: warnings.join(' | '),\n    format_badge: formatBadge,\n    recommended_url_prefix: recommendedUrlPrefix,\n  }\n}];"
+        "jsCode": "const sub = $('Extract Form Payload').first().json;\nlet driveVid = {};\ntry { driveVid = $('Get Drive Video Metadata').first().json || {}; } catch (e) {}\nlet driveThumb = {};\ntry {\n  if (sub.thumb_file_id) driveThumb = $('Get Drive Thumb Metadata').first().json || {};\n} catch (e) {}\n\nconst vmm = driveVid.videoMediaMetadata || null;\nconst width = vmm && vmm.width ? Number(vmm.width) : 0;\nconst height = vmm && vmm.height ? Number(vmm.height) : 0;\nconst durationMillis = vmm && vmm.durationMillis ? Number(vmm.durationMillis) : 0;\nconst durationSec = durationMillis > 0 ? Math.round((durationMillis / 1000) * 10) / 10 : null;\nconst resolution = width > 0 && height > 0 ? `${width}x${height}` : '';\n\nconst warnings = [];\nlet videoFormat = 'unknown';\nlet nearLimitWarning = false;\nlet formatMismatch = false;\nlet shortsTagConflict = false;\nlet thumbOrientationNote = '';\n\nconst explicitType = String(sub.video_type || 'Auto-detect').toLowerCase();\nconst isExplicitShort = explicitType.includes('short');\nconst isExplicitNormal = explicitType.includes('normal');\n\nif (width > 0 && height > 0 && durationSec !== null) {\n  const isVerticalOrSquare = width <= height;\n  if (isVerticalOrSquare && durationSec <= 180) {\n    videoFormat = 'short';\n  } else if (isVerticalOrSquare && durationSec > 180) {\n    videoFormat = 'borderline_short';\n    warnings.push('This vertical video is over 3 minutes, so YouTube will likely post it as a regular video instead of a Short.');\n  } else {\n    videoFormat = 'normal';\n  }\n\n  if (isVerticalOrSquare && durationSec >= 178 && durationSec <= 185) {\n    nearLimitWarning = true;\n    warnings.push('This video is right around 3 minutes long, so YouTube might treat it as either a Short or a regular video.');\n  }\n\n  if (isExplicitShort && (width > height || durationSec > 180)) {\n    formatMismatch = true;\n    warnings.push('You chose \"YouTube Short\", but this looks like a widescreen video or is over 3 minutes long.');\n  }\n} else {\n  if (isExplicitShort) {\n    videoFormat = 'short';\n  } else if (isExplicitNormal) {\n    videoFormat = 'normal';\n  } else {\n    videoFormat = 'unknown';\n  }\n}\n\nconst keepMode = String(sub.caption_handling_mode || '').toLowerCase().includes('keep');\nif (sub.has_shorts_tag && (videoFormat === 'normal' || videoFormat === 'borderline_short')) {\n  if (keepMode) {\n    shortsTagConflict = true;\n    warnings.push('This video has #shorts in the text even though it is not a Short. Please confirm whether you want to keep it.');\n  } else {\n    warnings.push('We removed #shorts from the text since this is a regular video.');\n  }\n}\n\nconst imm = driveThumb.imageMediaMetadata || null;\nif (imm && imm.width && imm.height) {\n  const tw = Number(imm.width);\n  const th = Number(imm.height);\n  if (videoFormat === 'short' && tw > th) {\n    thumbOrientationNote = 'The thumbnail is widescreen on a vertical Short, but your upload will still go through.';\n    warnings.push(thumbOrientationNote);\n  } else if (videoFormat === 'normal' && tw < th) {\n    thumbOrientationNote = 'The thumbnail is vertical on a widescreen video, but your upload will still go through.';\n    warnings.push(thumbOrientationNote);\n  }\n}\n\nfunction fmtDur(sec) {\n  if (sec === null || isNaN(sec)) return '';\n  const total = Math.round(sec);\n  const m = Math.floor(total / 60);\n  const s = String(total % 60).padStart(2, '0');\n  return `${m}:${s}`;\n}\n\nconst durLabel = fmtDur(durationSec);\nconst formatBadge =\n  videoFormat === 'short' ? `Short${durLabel ? ' (' + durLabel + ')' : ''}` :\n  videoFormat === 'borderline_short' ? `Vertical video${durLabel ? ' (' + durLabel + ')' : ''}` :\n  `Video${durLabel ? ' (' + durLabel + ')' : ''}`;\n\nconst recommendedUrlPrefix = videoFormat === 'short'\n  ? 'https://youtube.com/shorts/'\n  : 'https://youtu.be/';\n\nreturn [{\n  json: {\n    ...sub,\n    video_format: videoFormat,\n    duration_sec: durationSec === null ? '' : String(durationSec),\n    duration_label: durLabel,\n    resolution,\n    near_limit_warning: nearLimitWarning,\n    format_mismatch: formatMismatch,\n    shorts_tag_conflict: shortsTagConflict,\n    thumbnail_orientation_note: thumbOrientationNote,\n    format_warnings: warnings.join(' '),\n    format_badge: formatBadge,\n    recommended_url_prefix: recommendedUrlPrefix,\n  }\n}];"
       },
-      "id": "ad752f8d-4488-5221-ad9c-a69e1d784ae1",
+      "id": "4d733da2-9063-4e9f-9bf6-c7928d891529",
       "name": "Classify Short vs Normal",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2340,
-        850
+        2336,
+        1264
       ]
     },
     {
       "parameters": {
-        "resource": "row",
         "operation": "get",
         "dataTableId": {
           "__rl": true,
@@ -575,25 +537,25 @@
           "mode": "list",
           "cachedResultName": "scheduled_videos"
         },
-        "returnAll": true,
         "matchType": "allConditions",
         "filters": {
           "conditions": [
             {
               "keyName": "target_date",
-              "condition": "eq",
-              "keyValue": "={{ $('Classify Short vs Normal').first().json.target_date }}"
+              "keyValue": "={{ $('Classify Short vs Normal').first().json.target_date }}",
+              "condition": "eq"
             }
           ]
-        }
+        },
+        "returnAll": true
       },
-      "id": "0cd3027f-c7c2-5fa9-aff1-0746f5a04cee",
+      "id": "2ed9ede0-8ff5-4930-9291-560f1f36f8e8",
       "name": "Get Existing Rows for Date",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        2600,
-        850
+        2608,
+        1264
       ],
       "alwaysOutputData": true
     },
@@ -601,13 +563,13 @@
       "parameters": {
         "jsCode": "const sub = $('Classify Short vs Normal').first().json;\nconst activeStatuses = new Set(['queued', 'conflict', 'scheduled', 'published']);\nconst allRows = $input.all()\n  .map(i => i.json)\n  .filter(r => r && r.submission_id && activeStatuses.has(String(r.status || '').toLowerCase()));\nconst exactMatches = allRows.filter(\n  r => r.target_date === sub.target_date && r.target_time === sub.target_time && r.submission_id !== sub.submission_id\n);\n\nreturn [{\n  json: {\n    submission: sub,\n    existing_rows_for_date: allRows.map(r => ({\n      submission_id: r.submission_id,\n      target_date: r.target_date,\n      target_time: r.target_time,\n      title: r.title,\n      status: r.status,\n      uploader: r.uploader,\n      video_format: r.video_format || 'unknown',\n      duration_sec: r.duration_sec || '',\n      resolution: r.resolution || '',\n      youtube_video_id: r.youtube_video_id || '',\n    })),\n    exact_slot_match_count: exactMatches.length,\n    conflicting_existing_row: exactMatches[0] || null,\n  }\n}];"
       },
-      "id": "4126c1a7-f513-594b-8136-28c9ed153471",
+      "id": "ea7da264-5e0e-45ec-a319-af61f567e2fb",
       "name": "Filter Active Slot Rows",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2860,
-        850
+        2864,
+        1264
       ]
     },
     {
@@ -616,13 +578,13 @@
         "destinationFieldName": "context_items",
         "options": {}
       },
-      "id": "26a30f7c-1418-531b-82e1-9bf67538057a",
+      "id": "71312ac3-e222-406f-857b-5305e022cd84",
       "name": "Aggregate Context for AI",
       "type": "n8n-nodes-base.aggregate",
       "typeVersion": 1,
       "position": [
         3120,
-        850
+        1264
       ]
     },
     {
@@ -631,50 +593,50 @@
         "text": "=Evaluate this YouTube submission and return the structured decision.\n\nSubmission JSON (includes deterministic Shorts/Normal analysis):\n{{ JSON.stringify($json.context_items[0].submission, null, 2) }}\n\nExisting active rows on the same target_date:\n{{ JSON.stringify($json.context_items[0].existing_rows_for_date, null, 2) }}\n\nExact slot match count: {{ $json.context_items[0].exact_slot_match_count }}\nCurrent IST ISO: {{ $json.context_items[0].submission.current_ist_iso }}",
         "hasOutputParser": true,
         "options": {
-          "systemMessage": "You are a precise YouTube Publishing Assistant operating in Asia/Kolkata (IST, +05:30). ALWAYS call the Think Tool first to verify file validity, Shorts vs Normal format flags, wording mode, IST timestamp math, and slot conflicts before outputting structured JSON.\n\nRULES:\n1. File & completeness check: Verify exactly 1 valid video file (video/* or .mp4/.mov/.mkv). If missing/invalid or >1 video OR all text fields (title, caption, hashtags) are blank -> action=\"DOUBT\" with a short doubt_reason.\n2. Shorts vs Normal checks (already computed deterministically in submission):\n   - Respect submission.video_format (short | normal | borderline_short | unknown).\n   - If submission.format_mismatch is true -> action=\"DOUBT\" explaining the mismatch.\n   - If submission.shorts_tag_conflict is true (\"#shorts\" on normal/borderline_short in \"Keep my wording\" mode) -> action=\"DOUBT\" asking creator to confirm removing #shorts.\n3. Wording mode:\n   - \"Keep my wording\": preserve title & caption verbatim, only sanitize YouTube limits (title <= 100 code points, description <= 5,000 UTF-8 bytes, tags_csv <= 500 chars, strip bare < and > and control chars, deduplicate hashtags).\n   - Blank or \"Clean up & generate missing\": draft clean metadata. If video_format is normal or borderline_short, strip #shorts.\n4. Schedule math: publish_at_iso = YYYY-MM-DDTHH:MM:00+05:30. If already passed relative to current_ist_iso -> publish_mode=\"public_now\" and publish_at_iso=\"\"; else publish_mode=\"scheduled\".\n5. Conflict rule: If ANY row in existing_rows_for_date shares the exact same target_date AND target_time -> action=\"CONFLICT\" with conflicting_submission_id; else action=\"READY\".\n6. Output MUST match the Structured Output Parser schema exactly.",
+          "systemMessage": "You are a precise YouTube Publishing Assistant operating in Asia/Kolkata (IST, +05:30). ALWAYS call the Think Tool first to verify file validity, Shorts vs Normal format flags, wording mode, IST timestamp math, and slot conflicts before outputting structured JSON.\n\nRULES:\n1. File & completeness check: Verify exactly 1 valid video file (video/* or .mp4/.mov/.mkv). If missing/invalid or >1 video OR all text fields (title, caption, hashtags) are blank -> action=\"DOUBT\" with a short doubt_reason.\n2. Shorts vs Normal checks (already computed deterministically in submission):\n   - Respect submission.video_format (short | normal | borderline_short | unknown).\n   - If submission.format_mismatch is true -> action=\"DOUBT\" explaining the mismatch.\n   - If submission.shorts_tag_conflict is true (\"#shorts\" on normal/borderline_short in \"Keep my wording\" mode) -> action=\"DOUBT\" asking creator to confirm removing #shorts.\n3. Wording mode:\n   - \"Keep my wording\": preserve title & caption verbatim, only sanitize YouTube limits (title <= 100 code points, description <= 5,000 UTF-8 bytes, tags_csv <= 500 chars, strip bare < and > and control chars, deduplicate hashtags).\n   - Blank or \"Clean up & generate missing\": draft clean metadata. If video_format is normal or borderline_short, strip #shorts.\n4. Schedule math: publish_at_iso = YYYY-MM-DDTHH:MM:00+05:30. If already passed relative to current_ist_iso -> publish_mode=\"public_now\" and publish_at_iso=\"\"; else publish_mode=\"scheduled\".\n5. Conflict rule: If ANY row in existing_rows_for_date shares the exact same target_date AND target_time -> action=\"CONFLICT\" with conflicting_submission_id; else action=\"READY\".\n6. Output MUST match the Structured Output Parser schema exactly.\n7. Plain-English messages: Write doubt_reason and reasoning_summary in 1 short sentence of plain, everyday English that a non-technical teammate can understand immediately. Do NOT include technical terms, file extensions/MIME types, JSON field names, HTTP codes, or IDs.",
           "maxIterations": 4
         }
       },
-      "id": "5916a41b-5850-5ced-abe5-aa29258fae6c",
+      "id": "8f024a65-251b-47ae-96a6-fe9aec8bddb0",
       "name": "AI Metadata & Conflict Agent",
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 1.7,
       "position": [
-        3400,
-        850
+        3408,
+        1264
       ]
     },
     {
       "parameters": {
-        "model": "openai/gpt-oss-120b",
+        "model": "openai/gpt-oss-safeguard-20b",
         "options": {
           "temperature": 0.1
         }
       },
-      "id": "3133efee-0727-5726-87fa-0ebba88d6210",
+      "id": "47d1d037-8ddc-498b-9161-9ed80bb608f5",
       "name": "Groq Chat Model",
       "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
       "typeVersion": 1,
       "position": [
-        3140,
-        1120
+        3136,
+        1536
       ],
       "credentials": {
         "groqApi": {
           "id": "",
-          "name": "Groq API (REPLACE)"
+          "name": "Groq account (REPLACE)"
         }
       }
     },
     {
       "parameters": {},
-      "id": "ac910412-07d7-5230-99c4-f3076f64126e",
+      "id": "e7f5ba13-ed6d-4a84-af7c-280c065c67ed",
       "name": "Think Tool",
       "type": "@n8n/n8n-nodes-langchain.toolThink",
       "typeVersion": 1,
       "position": [
-        3400,
-        1120
+        3408,
+        1536
       ]
     },
     {
@@ -682,26 +644,26 @@
         "schemaType": "manual",
         "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"action\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"READY\",\n        \"DOUBT\",\n        \"CONFLICT\"\n      ]\n    },\n    \"doubt_reason\": {\n      \"type\": \"string\"\n    },\n    \"title\": {\n      \"type\": \"string\"\n    },\n    \"description\": {\n      \"type\": \"string\"\n    },\n    \"tags_csv\": {\n      \"type\": \"string\"\n    },\n    \"publish_mode\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"scheduled\",\n        \"public_now\"\n      ]\n    },\n    \"publish_at_iso\": {\n      \"type\": \"string\"\n    },\n    \"conflicting_submission_id\": {\n      \"type\": \"string\"\n    },\n    \"video_format\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"short\",\n        \"normal\",\n        \"borderline_short\",\n        \"unknown\"\n      ]\n    },\n    \"reasoning_summary\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"action\",\n    \"doubt_reason\",\n    \"title\",\n    \"description\",\n    \"tags_csv\",\n    \"publish_mode\",\n    \"publish_at_iso\",\n    \"conflicting_submission_id\",\n    \"video_format\",\n    \"reasoning_summary\"\n  ]\n}"
       },
-      "id": "b4f305a1-14da-5c32-a8d2-9b66c6c27ee3",
+      "id": "80881954-e61c-4d4a-ba69-a3a2764cf830",
       "name": "Structured Output Parser",
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.2,
       "position": [
-        3660,
-        1120
+        3664,
+        1536
       ]
     },
     {
       "parameters": {
-        "jsCode": "const aiRaw = $input.first().json || {};\nconst ai = aiRaw.output && typeof aiRaw.output === 'object' ? aiRaw.output : aiRaw;\nconst sub = $('Classify Short vs Normal').first().json;\nconst ctx = $('Filter Active Slot Rows').first().json;\n\nfunction stripUnsafe(s) {\n  return String(s || '')\n    .replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]/g, '')\n    .replace(/[<>]/g, '')\n    .trim();\n}\nfunction stripShortsTag(s) {\n  return String(s || '').replace(/(^|\\s)#shorts?\\b/gi, ' ').replace(/\\s{2,}/g, ' ').trim();\n}\nfunction truncateCodePoints(s, maxCp) {\n  const arr = Array.from(s);\n  return arr.length > maxCp ? arr.slice(0, maxCp).join('') : s;\n}\nfunction truncateUtf8Bytes(s, maxBytes) {\n  if (Buffer.byteLength(s, 'utf8') <= maxBytes) return s;\n  let out = '';\n  for (const ch of s) {\n    if (Buffer.byteLength(out + ch, 'utf8') > maxBytes) break;\n    out += ch;\n  }\n  return out;\n}\n\nconst keepMode = String(sub.caption_handling_mode || '').toLowerCase().includes('keep');\nconst isNonShort = sub.video_format === 'normal' || sub.video_format === 'borderline_short';\n\nlet title = stripUnsafe(keepMode && sub.video_title ? sub.video_title : (ai.title || sub.video_title || ''));\nlet description = stripUnsafe(keepMode && sub.caption_description ? sub.caption_description : (ai.description || sub.caption_description || ''));\nlet rawTagsStr = stripUnsafe(ai.tags_csv || sub.hashtags_tags || '');\n\nif (!keepMode && isNonShort) {\n  title = stripShortsTag(title);\n  description = stripShortsTag(description);\n  rawTagsStr = stripShortsTag(rawTagsStr);\n}\n\ntitle = truncateCodePoints(title, 100);\ndescription = truncateUtf8Bytes(description, 5000);\n\nconst rawTags = rawTagsStr\n  .split(/[,\\s]+/)\n  .map(t => t.replace(/^#+/, '').trim())\n  .filter(t => t && (!isNonShort || keepMode || !/^shorts?$/i.test(t)));\n\nconst dedupTags = [];\nlet tagsLen = 0;\nfor (const tag of rawTags) {\n  if (dedupTags.some(x => x.toLowerCase() === tag.toLowerCase())) continue;\n  const add = dedupTags.length ? tag.length + 1 : tag.length;\n  if (tagsLen + add > 500) break;\n  dedupTags.push(tag);\n  tagsLen += add;\n}\n\nlet action = String(ai.action || 'DOUBT').toUpperCase();\nlet doubtReason = stripUnsafe(ai.doubt_reason || '');\n\nif (sub.video_count !== 1) {\n  action = 'DOUBT';\n  doubtReason = doubtReason || `Expected exactly 1 valid video file (.mp4/.mov/.mkv), received ${sub.video_count}.`;\n} else if (!sub.target_date || !sub.target_time) {\n  action = 'DOUBT';\n  doubtReason = doubtReason || 'Missing required Upload Date or Upload Time.';\n} else if (sub.all_text_blank) {\n  action = 'DOUBT';\n  doubtReason = doubtReason || 'All text fields (Title, Caption, Hashtags) are blank.';\n} else if (sub.format_mismatch) {\n  action = 'DOUBT';\n  doubtReason = doubtReason || `Format mismatch: ${sub.format_warnings}`;\n} else if (sub.shorts_tag_conflict) {\n  action = 'DOUBT';\n  doubtReason = doubtReason || 'Found #shorts on a non-Short video with \"Keep my wording\" selected. Please confirm.';\n} else if (ctx.exact_slot_match_count > 0) {\n  action = 'CONFLICT';\n}\n\nconst publishMode = sub.slot_passed ? 'public_now' : 'scheduled';\nconst publishAtIso = publishMode === 'scheduled' ? sub.slot_iso_ist : '';\n\n// Compact conflict_id so callback_data (\"pick:old:<id>\" / \"pick:new:<id>\") stays strictly < 64 UTF-8 bytes\nconst conflictBase = `${sub.target_date.replace(/-/g, '')}${sub.target_time.replace(/:/g, '')}`;\nconst shortHash = sub.submission_id.replace(/[^a-zA-Z0-9]/g, '').slice(-6) || '000001';\nconst conflictId = `c${conflictBase}_${shortHash}`.slice(0, 32);\n\nconst oldRow = ctx.conflicting_existing_row;\nconst oldId = oldRow ? oldRow.submission_id : String(ai.conflicting_submission_id || '');\nconst oldTitle = oldRow ? String(oldRow.title || 'Existing video') : 'Existing video';\nconst oldFmt = oldRow ? String(oldRow.video_format || 'unknown') : 'unknown';\nconst oldDur = oldRow && oldRow.duration_sec ? Number(oldRow.duration_sec) : null;\nconst oldDurLbl = oldDur !== null && !isNaN(oldDur)\n  ? `${Math.floor(Math.round(oldDur) / 60)}:${String(Math.round(oldDur) % 60).padStart(2, '0')}`\n  : '';\nconst oldBadge = oldFmt === 'short'\n  ? `[SHORT${oldDurLbl ? ' • ' + oldDurLbl : ''}]`\n  : oldFmt === 'normal'\n    ? `[VIDEO${oldDurLbl ? ' • ' + oldDurLbl : ''}]`\n    : `[FORMAT CHECK${oldDurLbl ? ' • ' + oldDurLbl : ''}]`;\n\nreturn [{\n  json: {\n    action,\n    doubt_reason: doubtReason,\n    submission_id: sub.submission_id,\n    target_date: sub.target_date,\n    target_time: sub.target_time,\n    publish_mode: publishMode,\n    publish_at_iso: publishAtIso,\n    title,\n    description,\n    tags_csv: dedupTags.join(','),\n    video_file_id: sub.video_file_id,\n    thumb_file_id: sub.thumb_file_id,\n    uploader: sub.submitted_by,\n    created_at: new Date().toISOString(),\n    video_format: sub.video_format,\n    duration_sec: sub.duration_sec,\n    resolution: sub.resolution,\n    format_warnings: sub.format_warnings,\n    format_badge: sub.format_badge,\n    recommended_url_prefix: sub.recommended_url_prefix,\n    thumbnail_orientation_note: sub.thumbnail_orientation_note,\n    thumbnail_status: sub.thumb_file_id ? 'pending' : 'skipped_none',\n    conflict_id: conflictId,\n    old_submission_id: oldId,\n    old_title: oldTitle,\n    old_badge: oldBadge,\n    candidate_ids_json: JSON.stringify({ old_id: oldId, new_id: sub.submission_id }),\n    reasoning_summary: stripUnsafe(ai.reasoning_summary || ''),\n    // Carry config forward so Lane 2 is 100% self-contained\n    GROUP_CHAT_ID: sub.GROUP_CHAT_ID,\n    POSTED_FOLDER_ID: sub.POSTED_FOLDER_ID,\n    DEFAULT_TIMEZONE: sub.DEFAULT_TIMEZONE,\n    DEFAULT_CATEGORY_ID: sub.DEFAULT_CATEGORY_ID,\n  }\n}];"
+        "jsCode": "const aiRaw = $input.first().json || {};\nconst ai = aiRaw.output && typeof aiRaw.output === 'object' ? aiRaw.output : aiRaw;\nconst sub = $('Classify Short vs Normal').first().json;\nconst ctx = $('Filter Active Slot Rows').first().json;\n\nfunction stripUnsafe(s) {\n  return String(s || '')\n    .replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]/g, '')\n    .replace(/[<>]/g, '')\n    .trim();\n}\nfunction stripShortsTag(s) {\n  return String(s || '').replace(/(^|\\s)#shorts?\\b/gi, ' ').replace(/\\s{2,}/g, ' ').trim();\n}\nfunction truncateCodePoints(s, maxCp) {\n  const arr = Array.from(s);\n  return arr.length > maxCp ? arr.slice(0, maxCp).join('') : s;\n}\nfunction truncateUtf8Bytes(s, maxBytes) {\n  if (Buffer.byteLength(s, 'utf8') <= maxBytes) return s;\n  let out = '';\n  for (const ch of s) {\n    if (Buffer.byteLength(out + ch, 'utf8') > maxBytes) break;\n    out += ch;\n  }\n  return out;\n}\n\nconst keepMode = String(sub.caption_handling_mode || '').toLowerCase().includes('keep');\nconst isNonShort = sub.video_format === 'normal' || sub.video_format === 'borderline_short';\n\nlet title = stripUnsafe(keepMode && sub.video_title ? sub.video_title : (ai.title || sub.video_title || ''));\nlet description = stripUnsafe(keepMode && sub.caption_description ? sub.caption_description : (ai.description || sub.caption_description || ''));\nlet rawTagsStr = stripUnsafe(ai.tags_csv || sub.hashtags_tags || '');\n\nif (!keepMode && isNonShort) {\n  title = stripShortsTag(title);\n  description = stripShortsTag(description);\n  rawTagsStr = stripShortsTag(rawTagsStr);\n}\n\ntitle = truncateCodePoints(title, 100);\ndescription = truncateUtf8Bytes(description, 5000);\n\nconst rawTags = rawTagsStr\n  .split(/[,\\s]+/)\n  .map(t => t.replace(/^#+/, '').trim())\n  .filter(t => t && (!isNonShort || keepMode || !/^shorts?$/i.test(t)));\n\nconst dedupTags = [];\nlet tagsLen = 0;\nfor (const tag of rawTags) {\n  if (dedupTags.some(x => x.toLowerCase() === tag.toLowerCase())) continue;\n  const add = dedupTags.length ? tag.length + 1 : tag.length;\n  if (tagsLen + add > 500) break;\n  dedupTags.push(tag);\n  tagsLen += add;\n}\n\nlet action = String(ai.action || 'DOUBT').toUpperCase();\nlet doubtReason = stripUnsafe(ai.doubt_reason || '');\n\nif (sub.video_count !== 1) {\n  action = 'DOUBT';\n  doubtReason = doubtReason || (sub.video_count === 0 ? 'No video file was attached to this submission.' : 'Please attach only one video file per submission.');\n} else if (!sub.target_date || !sub.target_time) {\n  action = 'DOUBT';\n  doubtReason = doubtReason || 'The upload date or time was missing.';\n} else if (sub.all_text_blank) {\n  action = 'DOUBT';\n  doubtReason = doubtReason || 'The title, description, and hashtags were all left blank.';\n} else if (sub.format_mismatch) {\n  action = 'DOUBT';\n  doubtReason = doubtReason || sub.format_warnings || 'The video shape or length does not match the type you selected.';\n} else if (sub.shorts_tag_conflict) {\n  action = 'DOUBT';\n  doubtReason = doubtReason || 'This video has #shorts in the text even though it is not a Short. Please confirm whether to keep it.';\n} else if (ctx.exact_slot_match_count > 0) {\n  action = 'CONFLICT';\n}\n\nconst publishMode = sub.slot_passed ? 'public_now' : 'scheduled';\nconst publishAtIso = publishMode === 'scheduled' ? sub.slot_iso_ist : '';\n\n// Compact conflict_id so callback_data (\"pick:old:<id>\" / \"pick:new:<id>\") stays strictly < 64 UTF-8 bytes\nconst conflictBase = `${sub.target_date.replace(/-/g, '')}${sub.target_time.replace(/:/g, '')}`;\nconst shortHash = sub.submission_id.replace(/[^a-zA-Z0-9]/g, '').slice(-6) || '000001';\nconst conflictId = `c${conflictBase}_${shortHash}`.slice(0, 32);\n\nconst oldRow = ctx.conflicting_existing_row;\nconst oldId = oldRow ? oldRow.submission_id : String(ai.conflicting_submission_id || '');\nconst oldTitle = oldRow ? String(oldRow.title || 'Existing video') : 'Existing video';\nconst oldFmt = oldRow ? String(oldRow.video_format || 'unknown') : 'unknown';\nconst oldDur = oldRow && oldRow.duration_sec ? Number(oldRow.duration_sec) : null;\nconst oldDurLbl = oldDur !== null && !isNaN(oldDur)\n  ? `${Math.floor(Math.round(oldDur) / 60)}:${String(Math.round(oldDur) % 60).padStart(2, '0')}`\n  : '';\nconst oldBadge = oldFmt === 'short'\n  ? `Short${oldDurLbl ? ' (' + oldDurLbl + ')' : ''}`\n  : oldFmt === 'normal'\n    ? `Video${oldDurLbl ? ' (' + oldDurLbl + ')' : ''}`\n    : oldFmt === 'borderline_short'\n      ? `Vertical video${oldDurLbl ? ' (' + oldDurLbl + ')' : ''}`\n      : `Video${oldDurLbl ? ' (' + oldDurLbl + ')' : ''}`;\n\nreturn [{\n  json: {\n    action,\n    doubt_reason: doubtReason,\n    submission_id: sub.submission_id,\n    target_date: sub.target_date,\n    target_time: sub.target_time,\n    publish_mode: publishMode,\n    publish_at_iso: publishAtIso,\n    title,\n    description,\n    tags_csv: dedupTags.join(','),\n    video_file_id: sub.video_file_id,\n    thumb_file_id: sub.thumb_file_id,\n    uploader: sub.submitted_by,\n    created_at: new Date().toISOString(),\n    video_format: sub.video_format,\n    duration_sec: sub.duration_sec,\n    resolution: sub.resolution,\n    format_warnings: sub.format_warnings,\n    format_badge: sub.format_badge,\n    recommended_url_prefix: sub.recommended_url_prefix,\n    thumbnail_orientation_note: sub.thumbnail_orientation_note,\n    thumbnail_status: sub.thumb_file_id ? 'pending' : 'skipped_none',\n    conflict_id: conflictId,\n    old_submission_id: oldId,\n    old_title: oldTitle,\n    old_badge: oldBadge,\n    candidate_ids_json: JSON.stringify({ old_id: oldId, new_id: sub.submission_id }),\n    reasoning_summary: stripUnsafe(ai.reasoning_summary || ''),\n    // Carry config forward so Lane 2 is 100% self-contained\n    GROUP_CHAT_ID: sub.GROUP_CHAT_ID,\n    POSTED_FOLDER_ID: sub.POSTED_FOLDER_ID,\n    DEFAULT_TIMEZONE: sub.DEFAULT_TIMEZONE,\n    DEFAULT_CATEGORY_ID: sub.DEFAULT_CATEGORY_ID,\n  }\n}];"
       },
-      "id": "e44093c3-040e-5d31-a775-96cebd738d6f",
+      "id": "01de4183-8691-430b-aec9-36ea331a7e0b",
       "name": "Normalize AI Output",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         3760,
-        850
+        1264
       ]
     },
     {
@@ -784,18 +746,17 @@
         },
         "options": {}
       },
-      "id": "6f8a5780-7152-5992-a4ac-b2873eb273b8",
+      "id": "fdfea88e-3c9f-4a0a-b161-6cd75b5fc6a8",
       "name": "Route by Decision",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        4020,
-        850
+        4016,
+        1264
       ]
     },
     {
       "parameters": {
-        "resource": "row",
         "operation": "upsert",
         "dataTableId": {
           "__rl": true,
@@ -808,8 +769,8 @@
           "conditions": [
             {
               "keyName": "submission_id",
-              "condition": "eq",
-              "keyValue": "={{ $json.submission_id }}"
+              "keyValue": "={{ $json.submission_id }}",
+              "condition": "eq"
             }
           ]
         },
@@ -843,7 +804,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "target_date",
@@ -852,7 +814,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "target_time",
@@ -861,7 +824,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "publish_at_iso",
@@ -870,7 +834,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "title",
@@ -879,7 +844,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "description",
@@ -888,7 +854,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "tags_csv",
@@ -897,7 +864,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "video_file_id",
@@ -906,7 +874,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "thumb_file_id",
@@ -915,7 +884,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "uploader",
@@ -924,7 +894,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "status",
@@ -933,7 +904,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "youtube_video_id",
@@ -942,7 +914,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "created_at",
@@ -950,8 +923,9 @@
               "required": false,
               "defaultMatch": false,
               "display": true,
-              "type": "date",
-              "canBeUsedToMatch": true
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "video_format",
@@ -960,7 +934,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "duration_sec",
@@ -969,7 +944,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "resolution",
@@ -978,7 +954,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "thumbnail_status",
@@ -987,19 +964,22 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             }
-          ]
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
         },
         "options": {}
       },
-      "id": "6be6b7f3-4951-5c08-a810-4e194276c3ed",
+      "id": "f49f3446-e4fb-4bc4-abc3-6f04af40f411",
       "name": "Insert Queued Row",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        4300,
-        650
+        4304,
+        1056
       ]
     },
     {
@@ -1146,21 +1126,19 @@
             }
           ]
         },
-        "includeOtherFields": false,
         "options": {}
       },
-      "id": "e4493aec-2b74-5cc7-a40a-c8013aa90d84",
+      "id": "d90c857e-bc3a-46d9-b24a-044d343a8c88",
       "name": "Pass Ready Item to Publisher",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
         4560,
-        650
+        1056
       ]
     },
     {
       "parameters": {
-        "resource": "row",
         "operation": "upsert",
         "dataTableId": {
           "__rl": true,
@@ -1173,8 +1151,8 @@
           "conditions": [
             {
               "keyName": "submission_id",
-              "condition": "eq",
-              "keyValue": "={{ $json.submission_id }}"
+              "keyValue": "={{ $json.submission_id }}",
+              "condition": "eq"
             }
           ]
         },
@@ -1208,7 +1186,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "target_date",
@@ -1217,7 +1196,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "target_time",
@@ -1226,7 +1206,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "publish_at_iso",
@@ -1235,7 +1216,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "title",
@@ -1244,7 +1226,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "description",
@@ -1253,7 +1236,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "tags_csv",
@@ -1262,7 +1246,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "video_file_id",
@@ -1271,7 +1256,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "thumb_file_id",
@@ -1280,7 +1266,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "uploader",
@@ -1289,7 +1276,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "status",
@@ -1298,7 +1286,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "youtube_video_id",
@@ -1307,7 +1296,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "created_at",
@@ -1315,8 +1305,9 @@
               "required": false,
               "defaultMatch": false,
               "display": true,
-              "type": "date",
-              "canBeUsedToMatch": true
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "video_format",
@@ -1325,7 +1316,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "duration_sec",
@@ -1334,7 +1326,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "resolution",
@@ -1343,7 +1336,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "thumbnail_status",
@@ -1352,50 +1346,51 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             }
-          ]
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
         },
         "options": {}
       },
-      "id": "0f080cf0-f901-5dd7-8878-1f219fea4ff9",
+      "id": "bdcb1ade-5834-4f8a-8392-e615664a5b46",
       "name": "Insert Doubt Row",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        4300,
-        850
+        4304,
+        1264
       ]
     },
     {
       "parameters": {
-        "resource": "message",
-        "operation": "sendMessage",
         "chatId": "={{ $('WF1 Config').first().json.GROUP_CHAT_ID }}",
-        "text": "={{ '<b>Doubt / Needs Info</b> ' + $('Normalize AI Output').first().json.format_badge + '\\nID: ' + $('Normalize AI Output').first().json.submission_id + '\\nBy: ' + $('Normalize AI Output').first().json.uploader + '\\nResolution: ' + ($('Normalize AI Output').first().json.resolution || 'unknown') + '\\nReason: ' + $('Normalize AI Output').first().json.doubt_reason + '\\nPlease fix and resubmit via the Google Form.' }}",
+        "text": "={{ '<b>Quick check needed before we post</b>\\n' + 'Type: ' + $('Normalize AI Output').first().json.format_badge + '\\n' + 'Sent by: ' + $('Normalize AI Output').first().json.uploader + '\\n\\n' + '<b>What went wrong:</b> ' + ($('Normalize AI Output').first().json.doubt_reason || 'Some details need a quick review before posting.') + '\\n' + '<b>What to do next:</b> Please fix that and submit the Google Form again.' }}",
         "additionalFields": {
           "appendAttribution": false,
           "parse_mode": "HTML"
         }
       },
-      "id": "9526f0ee-3032-592b-98ca-fd3dfe367e55",
+      "id": "498a08c1-6ce1-407a-9351-340578f14db3",
       "name": "Telegram: Doubt Alert",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
         4560,
-        850
+        1264
       ],
+      "webhookId": "a2d46fe5-6e7e-51e2-8b15-ab4a74deee1c",
       "credentials": {
         "telegramApi": {
           "id": "",
-          "name": "Telegram Bot API (REPLACE)"
+          "name": "Telegram BOT API (REPLACE)"
         }
       }
     },
     {
       "parameters": {
-        "resource": "row",
         "operation": "upsert",
         "dataTableId": {
           "__rl": true,
@@ -1408,8 +1403,8 @@
           "conditions": [
             {
               "keyName": "submission_id",
-              "condition": "eq",
-              "keyValue": "={{ $json.submission_id }}"
+              "keyValue": "={{ $json.submission_id }}",
+              "condition": "eq"
             }
           ]
         },
@@ -1443,7 +1438,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "target_date",
@@ -1452,7 +1448,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "target_time",
@@ -1461,7 +1458,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "publish_at_iso",
@@ -1470,7 +1468,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "title",
@@ -1479,7 +1478,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "description",
@@ -1488,7 +1488,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "tags_csv",
@@ -1497,7 +1498,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "video_file_id",
@@ -1506,7 +1508,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "thumb_file_id",
@@ -1515,7 +1518,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "uploader",
@@ -1524,7 +1528,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "status",
@@ -1533,7 +1538,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "youtube_video_id",
@@ -1542,7 +1548,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "created_at",
@@ -1550,8 +1557,9 @@
               "required": false,
               "defaultMatch": false,
               "display": true,
-              "type": "date",
-              "canBeUsedToMatch": true
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "video_format",
@@ -1560,7 +1568,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "duration_sec",
@@ -1569,7 +1578,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "resolution",
@@ -1578,7 +1588,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "thumbnail_status",
@@ -1587,24 +1598,26 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             }
-          ]
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
         },
         "options": {}
       },
-      "id": "29658b67-0dbd-5bba-a6b9-6af1d96a5e77",
+      "id": "be534ba6-6d9f-4776-ae3e-4216ba2ae213",
       "name": "Insert New Candidate Row",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        4300,
-        1080
+        4304,
+        1488
       ]
     },
     {
       "parameters": {
-        "resource": "row",
         "operation": "get",
         "dataTableId": {
           "__rl": true,
@@ -1612,35 +1625,34 @@
           "mode": "list",
           "cachedResultName": "pending_conflicts"
         },
-        "returnAll": false,
         "matchType": "allConditions",
         "filters": {
           "conditions": [
             {
               "keyName": "target_date",
-              "condition": "eq",
-              "keyValue": "={{ $('Normalize AI Output').first().json.target_date }}"
+              "keyValue": "={{ $('Normalize AI Output').first().json.target_date }}",
+              "condition": "eq"
             },
             {
               "keyName": "target_time",
-              "condition": "eq",
-              "keyValue": "={{ $('Normalize AI Output').first().json.target_time }}"
+              "keyValue": "={{ $('Normalize AI Output').first().json.target_time }}",
+              "condition": "eq"
             },
             {
               "keyName": "status",
-              "condition": "eq",
-              "keyValue": "waiting"
+              "keyValue": "waiting",
+              "condition": "eq"
             }
           ]
         }
       },
-      "id": "62c1f3c2-6a45-526f-a6d1-0c38bde6c694",
+      "id": "bb063010-f137-4dee-8139-4f83c7f332d0",
       "name": "Check Waiting Conflict Exists",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
         4560,
-        1080
+        1488
       ],
       "alwaysOutputData": true
     },
@@ -1669,19 +1681,17 @@
         },
         "options": {}
       },
-      "id": "30769d39-e287-5c6a-85af-e79974510356",
+      "id": "ed40e4b5-8cc4-4c1c-a0c4-c5aba2cf89de",
       "name": "If Row Does Not Exist",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        4820,
-        1080
+        4816,
+        1488
       ]
     },
     {
       "parameters": {
-        "resource": "row",
-        "operation": "insert",
         "dataTableId": {
           "__rl": true,
           "value": "",
@@ -1695,10 +1705,8 @@
             "target_date": "={{ $('Normalize AI Output').first().json.target_date }}",
             "target_time": "={{ $('Normalize AI Output').first().json.target_time }}",
             "candidate_ids_json": "={{ $('Normalize AI Output').first().json.candidate_ids_json }}",
-            "status": "waiting",
-            "telegram_message_id": "",
-            "resolved_by": "",
-            "created_at": "={{ $('Normalize AI Output').first().json.created_at }}"
+            "created_at": "={{ $('Normalize AI Output').first().json.created_at }}",
+            "status": "waiting"
           },
           "matchingColumns": [],
           "schema": [
@@ -1709,7 +1717,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "target_date",
@@ -1718,7 +1727,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "target_time",
@@ -1727,7 +1737,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "candidate_ids_json",
@@ -1736,7 +1747,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "status",
@@ -1745,7 +1757,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "telegram_message_id",
@@ -1754,7 +1767,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "resolved_by",
@@ -1763,7 +1777,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "created_at",
@@ -1771,32 +1786,29 @@
               "required": false,
               "defaultMatch": false,
               "display": true,
-              "type": "date",
-              "canBeUsedToMatch": true
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
             }
-          ]
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
         },
         "options": {}
       },
-      "id": "92c59d71-1aee-564d-8760-3e339fffdf42",
+      "id": "072656bb-5cec-44e3-a44c-a7220c207890",
       "name": "Create Pending Conflict",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        5080,
-        1080
+        5088,
+        1488
       ]
     },
     {
       "parameters": {
-        "resource": "message",
-        "operation": "sendMessage",
         "chatId": "={{ $('WF1 Config').first().json.GROUP_CHAT_ID }}",
-        "text": "={{ '<b>Schedule Conflict Detected</b>\\nSlot: ' + $('Normalize AI Output').first().json.target_date + ' ' + $('Normalize AI Output').first().json.target_time + ' IST\\nConflict ID: <code>' + $('Normalize AI Output').first().json.conflict_id + '</code>\\n\\n<b>Existing:</b> ' + $('Normalize AI Output').first().json.old_badge + ' ' + $('Normalize AI Output').first().json.old_title + '\\n<b>New:</b> ' + $('Normalize AI Output').first().json.format_badge + ' ' + ($('Normalize AI Output').first().json.title || 'Untitled') + ' (by ' + $('Normalize AI Output').first().json.uploader + ')\\n\\nWinner keeps this slot; the other auto-shifts to the next open day at the same time.' }}",
-        "additionalFields": {
-          "appendAttribution": false,
-          "parse_mode": "HTML"
-        },
+        "text": "={{ '<b>Two videos want the same time slot</b>\\n' + 'Time slot: ' + $('Normalize AI Output').first().json.target_date + ' at ' + $('Normalize AI Output').first().json.target_time + ' IST\\n\\n' + '<b>Already booked:</b> ' + $('Normalize AI Output').first().json.old_title + ' (' + $('Normalize AI Output').first().json.old_badge + ')\\n' + '<b>New upload:</b> ' + ($('Normalize AI Output').first().json.title || 'Untitled') + ' (' + $('Normalize AI Output').first().json.format_badge + ', by ' + $('Normalize AI Output').first().json.uploader + ')\\n\\n' + '<b>What to do next:</b> Tap a button below to pick which one goes first. The other video will move to the next free day at the same time.' }}",
         "replyMarkup": "inlineKeyboard",
         "inlineKeyboard": {
           "rows": [
@@ -1819,26 +1831,30 @@
               }
             }
           ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
         }
       },
-      "id": "9fd0fa07-0419-54b8-99fe-af202cc4ab0a",
+      "id": "b6cd7f05-70aa-4ee0-96dc-f6b75f730f99",
       "name": "Telegram Conflict Buttons",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        5340,
-        1080
+        5344,
+        1488
       ],
+      "webhookId": "d10c26cd-a2c0-53ef-b2dd-26dcf79d7ef8",
       "credentials": {
         "telegramApi": {
           "id": "",
-          "name": "Telegram Bot API (REPLACE)"
+          "name": "Telegram BOT API (REPLACE)"
         }
       }
     },
     {
       "parameters": {
-        "resource": "row",
         "operation": "update",
         "dataTableId": {
           "__rl": true,
@@ -1851,8 +1867,8 @@
           "conditions": [
             {
               "keyName": "conflict_id",
-              "condition": "eq",
-              "keyValue": "={{ $('Normalize AI Output').first().json.conflict_id }}"
+              "keyValue": "={{ $('Normalize AI Output').first().json.conflict_id }}",
+              "condition": "eq"
             }
           ]
         },
@@ -1870,30 +1886,33 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             }
-          ]
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
         },
         "options": {}
       },
-      "id": "8a199199-af99-5c66-9a8c-f4b4a8049896",
+      "id": "0b06405a-9bb2-49ad-9866-720bfc7ab023",
       "name": "Save Conflict Message ID",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
         5600,
-        1080
+        1488
       ]
     },
     {
       "parameters": {},
-      "id": "6a07ec88-8267-52a3-88d8-4b4b4b32c0f0",
+      "id": "109c6e9b-d0da-4717-a379-3807830edba2",
       "name": "Skip Duplicate Conflict Alert",
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        5080,
-        1300
+        5088,
+        1712
       ]
     },
     {
@@ -1903,13 +1922,13 @@
         "width": 1140,
         "color": 4
       },
-      "id": "9cc72207-b956-57ae-a756-344d3996bef3",
+      "id": "c988fa4d-1bce-44fc-8f24-fe02bf1e2116",
       "name": "Lane 2 - WF2 Shared Publisher",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         0,
-        1710
+        2128
       ]
     },
     {
@@ -1919,62 +1938,61 @@
         "width": 920,
         "color": 3
       },
-      "id": "d39d011d-5460-54b1-9e54-09ee75d20826",
+      "id": "294ca134-7915-4bff-8689-728378dbeb61",
       "name": "Lane 2 - Late-2026 API Rules",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         1200,
-        1710
+        2128
       ]
     },
     {
       "parameters": {},
-      "id": "72cfb727-54fa-5412-8095-0b378c64f116",
+      "id": "f53e75cf-c114-4cde-98a7-5c014289293f",
       "name": "Publisher Entry",
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
         0,
-        2120
+        2528
       ]
     },
     {
       "parameters": {
-        "batchSize": 1,
         "options": {}
       },
-      "id": "a8f9cb37-b54b-55d0-a293-83211ea41f4b",
+      "id": "fc0ef5ec-e567-4938-9bad-c6a33909b6cb",
       "name": "Process One Video at a Time",
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        260,
-        2120
+        256,
+        2528
       ]
     },
     {
       "parameters": {},
-      "id": "e8f73e2a-88ce-5de2-aca2-79ef8a7446be",
+      "id": "00fd870b-5305-4805-95c8-b28f66355029",
       "name": "Publisher Batch Done",
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        520,
-        2340
+        528,
+        2752
       ]
     },
     {
       "parameters": {
-        "jsCode": "const item = $input.first().json || {};\n\nfunction stripUnsafe(s) {\n  return String(s || '')\n    .replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]/g, '')\n    .replace(/[<>]/g, '')\n    .trim();\n}\nfunction truncateCodePoints(s, maxCp) {\n  const arr = Array.from(s);\n  return arr.length > maxCp ? arr.slice(0, maxCp).join('') : s;\n}\nfunction truncateUtf8Bytes(s, maxBytes) {\n  if (Buffer.byteLength(s, 'utf8') <= maxBytes) return s;\n  let out = '';\n  for (const ch of s) {\n    if (Buffer.byteLength(out + ch, 'utf8') > maxBytes) break;\n    out += ch;\n  }\n  return out;\n}\n\nconst title = truncateCodePoints(stripUnsafe(item.title || 'Untitled Upload'), 100);\nconst description = truncateUtf8Bytes(stripUnsafe(item.description || ''), 5000);\nconst rawTags = stripUnsafe(item.tags_csv || '')\n  .split(',')\n  .map(t => t.replace(/^#+/, '').trim())\n  .filter(Boolean);\n\nconst dedupTags = [];\nlet totalLen = 0;\nfor (const tag of rawTags) {\n  if (dedupTags.some(x => x.toLowerCase() === tag.toLowerCase())) continue;\n  const addLen = dedupTags.length ? tag.length + 1 : tag.length;\n  if (totalLen + addLen > 500) break;\n  dedupTags.push(tag);\n  totalLen += addLen;\n}\n\nconst publishMode = item.publish_mode === 'public_now' || !item.publish_at_iso ? 'public_now' : 'scheduled';\nconst statusObj = {\n  privacyStatus: publishMode === 'public_now' ? 'public' : 'private',\n  selfDeclaredMadeForKids: false,\n};\nif (publishMode === 'scheduled' && item.publish_at_iso) {\n  statusObj.publishAt = String(item.publish_at_iso);\n}\n\nconst videoFormat = String(item.video_format || 'unknown');\nconst recommendedUrlPrefix = videoFormat === 'short' ? 'https://youtube.com/shorts/' : 'https://youtu.be/';\n\nreturn [{\n  json: {\n    submission_id: String(item.submission_id || ''),\n    target_date: String(item.target_date || ''),\n    target_time: String(item.target_time || ''),\n    publish_at_iso: publishMode === 'scheduled' ? String(item.publish_at_iso || '') : '',\n    publish_mode: publishMode,\n    final_status: publishMode === 'public_now' ? 'published' : 'scheduled',\n    title,\n    description,\n    tags_csv: dedupTags.join(','),\n    video_file_id: String(item.video_file_id || ''),\n    thumb_file_id: String(item.thumb_file_id || ''),\n    uploader: String(item.uploader || 'Unknown'),\n    created_at: item.created_at || new Date().toISOString(),\n    video_format: videoFormat,\n    duration_sec: String(item.duration_sec || ''),\n    resolution: String(item.resolution || ''),\n    format_warnings: String(item.format_warnings || ''),\n    format_badge: String(item.format_badge || (videoFormat === 'short' ? '[SHORT]' : videoFormat === 'normal' ? '[VIDEO]' : '[FORMAT CHECK]')),\n    recommended_url_prefix: recommendedUrlPrefix,\n    thumbnail_orientation_note: String(item.thumbnail_orientation_note || ''),\n    GROUP_CHAT_ID: String(item.GROUP_CHAT_ID || 'REPLACE_WITH_GROUP_CHAT_ID'),\n    POSTED_FOLDER_ID: String(item.POSTED_FOLDER_ID || 'REPLACE_WITH_POSTED_FOLDER_ID'),\n    DEFAULT_TIMEZONE: String(item.DEFAULT_TIMEZONE || 'Asia/Kolkata'),\n    DEFAULT_CATEGORY_ID: String(item.DEFAULT_CATEGORY_ID || '22'),\n    yt_metadata: {\n      snippet: {\n        title,\n        description,\n        tags: dedupTags,\n        categoryId: String(item.DEFAULT_CATEGORY_ID || '22'),\n      },\n      status: statusObj,\n      paidProductPlacementDetails: { hasPaidProductPlacement: false },\n    },\n  }\n}];"
+        "jsCode": "const item = $input.first().json || {};\n\nfunction stripUnsafe(s) {\n  return String(s || '')\n    .replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]/g, '')\n    .replace(/[<>]/g, '')\n    .trim();\n}\nfunction truncateCodePoints(s, maxCp) {\n  const arr = Array.from(s);\n  return arr.length > maxCp ? arr.slice(0, maxCp).join('') : s;\n}\nfunction truncateUtf8Bytes(s, maxBytes) {\n  if (Buffer.byteLength(s, 'utf8') <= maxBytes) return s;\n  let out = '';\n  for (const ch of s) {\n    if (Buffer.byteLength(out + ch, 'utf8') > maxBytes) break;\n    out += ch;\n  }\n  return out;\n}\n\nconst title = truncateCodePoints(stripUnsafe(item.title || 'Untitled Upload'), 100);\nconst description = truncateUtf8Bytes(stripUnsafe(item.description || ''), 5000);\nconst rawTags = stripUnsafe(item.tags_csv || '')\n  .split(',')\n  .map(t => t.replace(/^#+/, '').trim())\n  .filter(Boolean);\n\nconst dedupTags = [];\nlet totalLen = 0;\nfor (const tag of rawTags) {\n  if (dedupTags.some(x => x.toLowerCase() === tag.toLowerCase())) continue;\n  const addLen = dedupTags.length ? tag.length + 1 : tag.length;\n  if (totalLen + addLen > 500) break;\n  dedupTags.push(tag);\n  totalLen += addLen;\n}\n\nconst publishMode = item.publish_mode === 'public_now' || !item.publish_at_iso ? 'public_now' : 'scheduled';\nconst statusObj = {\n  privacyStatus: publishMode === 'public_now' ? 'public' : 'private',\n  selfDeclaredMadeForKids: false,\n};\nif (publishMode === 'scheduled' && item.publish_at_iso) {\n  statusObj.publishAt = String(item.publish_at_iso);\n}\n\nconst videoFormat = String(item.video_format || 'unknown');\nconst recommendedUrlPrefix = videoFormat === 'short' ? 'https://youtube.com/shorts/' : 'https://youtu.be/';\n\nreturn [{\n  json: {\n    submission_id: String(item.submission_id || ''),\n    target_date: String(item.target_date || ''),\n    target_time: String(item.target_time || ''),\n    publish_at_iso: publishMode === 'scheduled' ? String(item.publish_at_iso || '') : '',\n    publish_mode: publishMode,\n    final_status: publishMode === 'public_now' ? 'published' : 'scheduled',\n    title,\n    description,\n    tags_csv: dedupTags.join(','),\n    video_file_id: String(item.video_file_id || ''),\n    thumb_file_id: String(item.thumb_file_id || ''),\n    uploader: String(item.uploader || 'Unknown'),\n    created_at: item.created_at || new Date().toISOString(),\n    video_format: videoFormat,\n    duration_sec: String(item.duration_sec || ''),\n    resolution: String(item.resolution || ''),\n    format_warnings: String(item.format_warnings || ''),\n    format_badge: String(item.format_badge || (videoFormat === 'short' ? 'Short' : 'Video')),\n    recommended_url_prefix: recommendedUrlPrefix,\n    thumbnail_orientation_note: String(item.thumbnail_orientation_note || ''),\n    GROUP_CHAT_ID: String(item.GROUP_CHAT_ID || 'REPLACE_WITH_GROUP_CHAT_ID'),\n    POSTED_FOLDER_ID: String(item.POSTED_FOLDER_ID || 'REPLACE_WITH_POSTED_FOLDER_ID'),\n    DEFAULT_TIMEZONE: String(item.DEFAULT_TIMEZONE || 'Asia/Kolkata'),\n    DEFAULT_CATEGORY_ID: String(item.DEFAULT_CATEGORY_ID || '22'),\n    yt_metadata: {\n      snippet: {\n        title,\n        description,\n        tags: dedupTags,\n        categoryId: String(item.DEFAULT_CATEGORY_ID || '22'),\n      },\n      status: statusObj,\n      paidProductPlacementDetails: { hasPaidProductPlacement: false },\n    },\n  }\n}];"
       },
-      "id": "f49527c1-1dfa-57d5-952d-eb546fa19b02",
+      "id": "e1831e09-c552-4566-b3ad-1de23d7f235a",
       "name": "Prepare Upload Payload",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        520,
-        2120
+        528,
+        2528
       ]
     },
     {
@@ -1982,28 +2000,26 @@
         "operation": "download",
         "fileId": {
           "__rl": true,
-          "mode": "id",
-          "value": "={{ $json.video_file_id }}"
+          "value": "={{ $json.video_file_id }}",
+          "mode": "id"
         },
-        "options": {
-          "binaryPropertyName": "data"
-        }
+        "options": {}
       },
-      "id": "71f4299d-33c2-5c43-9a80-f98111f6948f",
+      "id": "9b60ab88-dc89-49a6-ad51-fd60a2a150c2",
       "name": "Download Video from Drive",
       "type": "n8n-nodes-base.googleDrive",
       "typeVersion": 3,
       "position": [
-        780,
-        2120
+        784,
+        2528
       ],
-      "onError": "continueErrorOutput",
       "credentials": {
         "googleDriveOAuth2Api": {
           "id": "",
-          "name": "Google Drive OAuth2 API (REPLACE)"
+          "name": "Google Drive account 2 (REPLACE)"
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -2030,39 +2046,38 @@
         "options": {
           "response": {
             "response": {
-              "fullResponse": true,
-              "neverError": false
+              "fullResponse": true
             }
           }
         }
       },
-      "id": "f456b436-7604-522f-bfc2-aa807d575c5a",
+      "id": "cf5e6bf4-105f-4aba-ab22-6b05b957bf33",
       "name": "Init YouTube Resumable Upload",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
         1040,
-        2120
+        2528
       ],
-      "onError": "continueErrorOutput",
       "credentials": {
         "youTubeOAuth2Api": {
           "id": "",
-          "name": "YouTube OAuth2 API (REPLACE)"
+          "name": "YouTube account (REPLACE)"
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
         "jsCode": "const headers = $input.first().json.headers || {};\nconst uploadUrl = headers.location || headers.Location || '';\nif (!uploadUrl) {\n  throw new Error('YouTube resumable upload session did not return a Location header.');\n}\nconst payload = $('Prepare Upload Payload').last().json;\nconst bin = $('Download Video from Drive').last().binary || {};\nreturn [{ json: { ...payload, upload_url: uploadUrl }, binary: bin }];"
       },
-      "id": "8cb0876f-997b-57a9-83b9-3536a1274a13",
+      "id": "e838e026-60e8-4ddc-86c7-46368b4eb245",
       "name": "Restore Video Binary",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1300,
-        2120
+        1296,
+        2528
       ]
     },
     {
@@ -2076,21 +2091,21 @@
         "inputDataFieldName": "data",
         "options": {}
       },
-      "id": "8676af8e-7bb3-59b6-a1c8-14d2a2737d39",
+      "id": "8936d4bb-0ddf-4d53-bf8d-5b69844dcd32",
       "name": "Upload Video Binary to YouTube",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1560,
-        2120
+        1568,
+        2528
       ],
-      "onError": "continueErrorOutput",
       "credentials": {
         "youTubeOAuth2Api": {
           "id": "",
-          "name": "YouTube OAuth2 API (REPLACE)"
+          "name": "YouTube account (REPLACE)"
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -2236,16 +2251,15 @@
             }
           ]
         },
-        "includeOtherFields": false,
         "options": {}
       },
-      "id": "e0be2692-9619-532c-88d7-ba439de19a73",
+      "id": "e0e084b6-9b48-4d17-b82d-4ee3e6def874",
       "name": "Extract YouTube Video ID",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1820,
-        2120
+        1824,
+        2528
       ]
     },
     {
@@ -2273,13 +2287,13 @@
         },
         "options": {}
       },
-      "id": "56878910-34c6-5885-a4c2-44997ff6468b",
+      "id": "7d74cefc-2cd7-440c-b528-28cdab87132b",
       "name": "Has Custom Thumbnail?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
         2080,
-        2120
+        2528
       ]
     },
     {
@@ -2297,13 +2311,13 @@
         "includeOtherFields": true,
         "options": {}
       },
-      "id": "319578fe-e163-5923-bc46-16d440c20bd5",
+      "id": "c2447806-b5f5-40a5-8604-91dacb3e8e77",
       "name": "Thumb Status: Skipped",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2340,
-        2340
+        2336,
+        2752
       ]
     },
     {
@@ -2330,44 +2344,42 @@
         },
         "options": {}
       },
-      "id": "0a0dde3e-c548-5294-a00c-bce675f5cd4c",
+      "id": "e4d3ea39-d7dc-4e24-a290-01bd37561101",
       "name": "Is Normal Video Format?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2340,
-        1920
+        2336,
+        2336
       ]
     },
     {
       "parameters": {
-        "amount": 60,
-        "unit": "seconds"
+        "amount": 60
       },
-      "id": "fc46bc9b-5676-51ed-b27d-086b7035378b",
+      "id": "cf1fa888-c80a-4821-af14-deecf8a9ec7f",
       "name": "Wait 60s (Normal)",
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        2600,
-        1920
+        2608,
+        2336
       ],
-      "webhookId": "a4b9c3f0-4ef0-55cc-93c9-d81d61a1b58b"
+      "webhookId": "522df8b4-92f5-5706-af79-4b23770c3896"
     },
     {
       "parameters": {
-        "amount": 180,
-        "unit": "seconds"
+        "amount": 180
       },
-      "id": "9635217e-e9d6-56d9-9b7e-d7f0245772ae",
+      "id": "05595bf8-7cec-406a-8736-d1702036a962",
       "name": "Wait 180s (Short/Unknown)",
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        2600,
-        2120
+        2608,
+        2528
       ],
-      "webhookId": "21932aa1-15d2-5940-82be-65d87f0a77da"
+      "webhookId": "8dd32469-d562-57dd-b4e6-2f145cac766b"
     },
     {
       "parameters": {
@@ -2381,21 +2393,21 @@
           "binaryPropertyName": "thumb"
         }
       },
-      "id": "d8b9c58b-3722-5521-b9f3-1fb56053d7e9",
+      "id": "7d738545-2f36-4a08-a917-d2455ce3ca54",
       "name": "Download Thumbnail from Drive",
       "type": "n8n-nodes-base.googleDrive",
       "typeVersion": 3,
       "position": [
-        2860,
-        1920
+        2864,
+        2336
       ],
-      "onError": "continueErrorOutput",
       "credentials": {
         "googleDriveOAuth2Api": {
           "id": "",
-          "name": "Google Drive OAuth2 API (REPLACE)"
+          "name": "Google Drive account 2 (REPLACE)"
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -2408,21 +2420,21 @@
         "inputDataFieldName": "thumb",
         "options": {}
       },
-      "id": "40109401-4f89-535a-a5bc-235615b9fdf4",
+      "id": "22e90b77-d875-4161-9a1b-4baea4ed2bbc",
       "name": "Upload Thumbnail (Attempt 1)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
         3120,
-        1920
+        2336
       ],
-      "onError": "continueErrorOutput",
       "credentials": {
         "youTubeOAuth2Api": {
           "id": "",
-          "name": "YouTube OAuth2 API (REPLACE)"
+          "name": "YouTube account (REPLACE)"
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -2436,42 +2448,41 @@
             }
           ]
         },
-        "includeOtherFields": false,
         "options": {}
       },
-      "id": "3a18329c-5046-5cf6-9754-23bb675f0385",
+      "id": "c323e376-99c7-4b9b-a76d-99bc181aab47",
       "name": "Thumb Status: Attached",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        3380,
-        2120
+        3376,
+        2528
       ]
     },
     {
       "parameters": {
         "jsCode": "const meta = $('Extract YouTube Video ID').last().json;\nconst bin = $('Download Thumbnail from Drive').last().binary || {};\nreturn [{ json: { ...meta, _thumb_err: $input.first().json }, binary: bin }];"
       },
-      "id": "39a34ba8-07bd-549a-8374-190002082d47",
+      "id": "c438afa2-5a32-449e-87b4-d3ac52fb288f",
       "name": "Restore Thumbnail Binary",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3380,
-        1920
+        3376,
+        2336
       ]
     },
     {
       "parameters": {
         "jsCode": "const raw = $input.first().json || {};\nconst msg = JSON.stringify(raw._thumb_err || raw.error || raw);\nconst isQuota = /429|RESOURCE_EXHAUSTED|rateLimitExceeded|quotaExceeded/i.test(msg);\nreturn [{ json: { ...raw, is_quota_error: isQuota }, binary: $input.first().binary || {} }];"
       },
-      "id": "63171d9a-257d-5b51-a550-0b13c89eb472",
+      "id": "ea296f50-50fe-4d1b-9abd-3adcef7f5c1a",
       "name": "Check Thumb Quota Error",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3640,
-        1920
+        3648,
+        2336
       ]
     },
     {
@@ -2498,29 +2509,28 @@
         },
         "options": {}
       },
-      "id": "dcf3670b-62f3-54e0-a5eb-e759e295a497",
+      "id": "23a6af78-7113-4f51-ac42-8e88dda283b8",
       "name": "Thumb Retry Allowed?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3900,
-        1920
+        3904,
+        2336
       ]
     },
     {
       "parameters": {
-        "amount": 60,
-        "unit": "seconds"
+        "amount": 60
       },
-      "id": "0b5268ed-fc85-542c-9b6e-946f260712a6",
+      "id": "521c3640-dbb1-4116-8c1b-607b44d0d87e",
       "name": "Wait 60s Before Thumb Retry",
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
         4160,
-        1920
+        2336
       ],
-      "webhookId": "60847884-88dd-53b7-beb2-502083bd530a"
+      "webhookId": "9e60eb34-e5d4-5758-8c9b-8743954fa403"
     },
     {
       "parameters": {
@@ -2533,21 +2543,21 @@
         "inputDataFieldName": "thumb",
         "options": {}
       },
-      "id": "c4fd0197-8d9e-5548-b64e-00bd8160ec5a",
+      "id": "f762c71e-753b-4645-b25d-e40efd4826d1",
       "name": "Upload Thumbnail (Retry 1)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        4420,
-        1920
+        4416,
+        2336
       ],
-      "onError": "continueErrorOutput",
       "credentials": {
         "youTubeOAuth2Api": {
           "id": "",
-          "name": "YouTube OAuth2 API (REPLACE)"
+          "name": "YouTube account (REPLACE)"
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -2561,21 +2571,19 @@
             }
           ]
         },
-        "includeOtherFields": false,
         "options": {}
       },
-      "id": "45395adb-3495-5c4f-a1dc-c223b46f4694",
+      "id": "75774946-a316-416c-b613-8566f5498518",
       "name": "Thumb Status: Failed Review",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        4680,
-        1920
+        4688,
+        2336
       ]
     },
     {
       "parameters": {
-        "resource": "row",
         "operation": "upsert",
         "dataTableId": {
           "__rl": true,
@@ -2588,8 +2596,8 @@
           "conditions": [
             {
               "keyName": "submission_id",
-              "condition": "eq",
-              "keyValue": "={{ $('Extract YouTube Video ID').last().json.submission_id }}"
+              "keyValue": "={{ $('Extract YouTube Video ID').last().json.submission_id }}",
+              "condition": "eq"
             }
           ]
         },
@@ -2623,7 +2631,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "target_date",
@@ -2632,7 +2641,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "target_time",
@@ -2641,7 +2651,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "publish_at_iso",
@@ -2650,7 +2661,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "title",
@@ -2659,7 +2671,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "description",
@@ -2668,7 +2681,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "tags_csv",
@@ -2677,7 +2691,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "video_file_id",
@@ -2686,7 +2701,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "thumb_file_id",
@@ -2695,7 +2711,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "uploader",
@@ -2704,7 +2721,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "status",
@@ -2713,7 +2731,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "youtube_video_id",
@@ -2722,7 +2741,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "created_at",
@@ -2730,8 +2750,9 @@
               "required": false,
               "defaultMatch": false,
               "display": true,
-              "type": "date",
-              "canBeUsedToMatch": true
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "video_format",
@@ -2740,7 +2761,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "duration_sec",
@@ -2749,7 +2771,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "resolution",
@@ -2758,7 +2781,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "thumbnail_status",
@@ -2767,19 +2791,22 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             }
-          ]
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
         },
         "options": {}
       },
-      "id": "e44da084-19e7-54e2-a52c-211c7c1789a1",
+      "id": "f99493ea-2eec-4efa-974a-14a6e393d13b",
       "name": "Upsert Scheduled Video Row",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        4680,
-        2120
+        4688,
+        2528
       ]
     },
     {
@@ -2793,7 +2820,8 @@
         "driveId": {
           "__rl": true,
           "mode": "list",
-          "value": "My Drive"
+          "value": "My Drive",
+          "cachedResultName": "My Drive"
         },
         "folderId": {
           "__rl": true,
@@ -2801,21 +2829,21 @@
           "value": "={{ $('Extract YouTube Video ID').last().json.POSTED_FOLDER_ID }}"
         }
       },
-      "id": "dd0512a9-b76a-5b5a-9fe6-da6335c67d25",
+      "id": "65055c28-84af-4f61-8f2b-83ccfd3863f8",
       "name": "Move Video to Posted Folder",
       "type": "n8n-nodes-base.googleDrive",
       "typeVersion": 3,
       "position": [
-        4940,
-        2120
+        4944,
+        2528
       ],
-      "onError": "continueRegularOutput",
       "credentials": {
         "googleDriveOAuth2Api": {
           "id": "",
-          "name": "Google Drive OAuth2 API (REPLACE)"
+          "name": "Google Drive account 2 (REPLACE)"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -2842,13 +2870,13 @@
         },
         "options": {}
       },
-      "id": "51ccea00-676b-5744-9013-005c1ac68d07",
+      "id": "3fa6fc23-80f4-443e-be20-c5187a9892c5",
       "name": "Has Thumbnail to Move?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
         5200,
-        2120
+        2528
       ]
     },
     {
@@ -2862,7 +2890,8 @@
         "driveId": {
           "__rl": true,
           "mode": "list",
-          "value": "My Drive"
+          "value": "My Drive",
+          "cachedResultName": "My Drive"
         },
         "folderId": {
           "__rl": true,
@@ -2870,64 +2899,62 @@
           "value": "={{ $('Extract YouTube Video ID').last().json.POSTED_FOLDER_ID }}"
         }
       },
-      "id": "14d85294-fc61-582b-86cf-215134d02bb0",
+      "id": "f606af51-a4b5-4ce2-9d44-80e36f61ca48",
       "name": "Move Thumbnail to Posted Folder",
       "type": "n8n-nodes-base.googleDrive",
       "typeVersion": 3,
       "position": [
-        5460,
-        1920
+        5456,
+        2336
       ],
-      "onError": "continueRegularOutput",
       "credentials": {
         "googleDriveOAuth2Api": {
           "id": "",
-          "name": "Google Drive OAuth2 API (REPLACE)"
+          "name": "Google Drive account 2 (REPLACE)"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
-        "resource": "message",
-        "operation": "sendMessage",
         "chatId": "={{ $('Extract YouTube Video ID').last().json.GROUP_CHAT_ID }}",
-        "text": "={{ ($('Extract YouTube Video ID').last().json.final_status === 'published' ? '<b>Went LIVE on YouTube</b> ' : '<b>Scheduled on YouTube</b> ') + $('Extract YouTube Video ID').last().json.format_badge + '\\nTitle: ' + $('Extract YouTube Video ID').last().json.title + '\\nSlot: ' + $('Extract YouTube Video ID').last().json.target_date + ' ' + $('Extract YouTube Video ID').last().json.target_time + ' IST\\nUploader: ' + $('Extract YouTube Video ID').last().json.uploader + '\\nThumbnail: ' + ($('Upsert Scheduled Video Row').last().json.thumbnail_status || 'checked') + '\\nLink: ' + $('Extract YouTube Video ID').last().json.recommended_url_prefix + $('Extract YouTube Video ID').last().json.youtube_video_id + ($('Extract YouTube Video ID').last().json.format_warnings ? '\\nNote: ' + $('Extract YouTube Video ID').last().json.format_warnings : '') }}",
+        "text": "={{ ($('Extract YouTube Video ID').last().json.final_status === 'published' ? '<b>Your video is live!</b>' : '<b>All set — scheduled on YouTube!</b>') + '\\n' + 'Title: ' + $('Extract YouTube Video ID').last().json.title + ' (' + $('Extract YouTube Video ID').last().json.format_badge + ')\\n' + 'Goes live: ' + $('Extract YouTube Video ID').last().json.target_date + ' at ' + $('Extract YouTube Video ID').last().json.target_time + ' IST\\n' + 'Sent by: ' + $('Extract YouTube Video ID').last().json.uploader + '\\n' + 'Thumbnail: ' + ($('Upsert Scheduled Video Row').last().json.thumbnail_status === 'attached' ? 'Attached' : $('Upsert Scheduled Video Row').last().json.thumbnail_status === 'failed_needs_review' ? 'Could not attach — please add it in YouTube Studio' : 'None uploaded') + '\\n' + 'Watch: ' + $('Extract YouTube Video ID').last().json.recommended_url_prefix + $('Extract YouTube Video ID').last().json.youtube_video_id + ($('Extract YouTube Video ID').last().json.format_warnings ? '\\n\\n<b>Heads-up:</b> ' + $('Extract YouTube Video ID').last().json.format_warnings : '') }}",
         "additionalFields": {
           "appendAttribution": false,
           "parse_mode": "HTML"
         }
       },
-      "id": "6e4f9c85-5284-5ca9-9073-274801899ea5",
+      "id": "fa6fa7c5-1c08-4140-b5ad-6423fb05791f",
       "name": "Telegram: Scheduled",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        5720,
-        2120
+        5728,
+        2528
       ],
+      "webhookId": "9f6127cf-ac6c-552f-b42d-0e63ee7c848d",
       "credentials": {
         "telegramApi": {
           "id": "",
-          "name": "Telegram Bot API (REPLACE)"
+          "name": "Telegram BOT API (REPLACE)"
         }
       }
     },
     {
       "parameters": {
-        "jsCode": "const raw = $input.first().json || {};\nconst errObj = raw.error || raw;\nconst msg = JSON.stringify(errObj);\nconst status = String(errObj.httpCode || errObj.status || errObj.statusCode || raw.statusCode || '');\nconst isQuota =\n  status === '429' ||\n  /RESOURCE_EXHAUSTED|rateLimitExceeded|quotaExceeded/i.test(msg);\n\nlet payload = {};\ntry { payload = $('Prepare Upload Payload').last().json; } catch (e) {}\n\nconst reason = isQuota\n  ? 'YouTube API quota / rate limit reached (HTTP 429 RESOURCE_EXHAUSTED or 403 quotaExceeded). Automatic retry skipped.'\n  : String(errObj.message || errObj.description || msg).slice(0, 600);\n\nreturn [{\n  json: {\n    submission_id: payload.submission_id || '',\n    target_date: payload.target_date || '',\n    target_time: payload.target_time || '',\n    publish_at_iso: payload.publish_at_iso || '',\n    title: payload.title || 'Unknown video',\n    description: payload.description || '',\n    tags_csv: payload.tags_csv || '',\n    video_file_id: payload.video_file_id || '',\n    thumb_file_id: payload.thumb_file_id || '',\n    uploader: payload.uploader || 'Unknown',\n    created_at: payload.created_at || new Date().toISOString(),\n    video_format: payload.video_format || 'unknown',\n    duration_sec: payload.duration_sec || '',\n    resolution: payload.resolution || '',\n    format_badge: payload.format_badge || '[FORMAT CHECK]',\n    thumbnail_status: 'failed_needs_review',\n    GROUP_CHAT_ID: payload.GROUP_CHAT_ID || 'REPLACE_WITH_GROUP_CHAT_ID',\n    is_quota_error: isQuota,\n    error_reason: reason,\n  }\n}];"
+        "jsCode": "const raw = $input.first().json || {};\nconst errObj = raw.error || raw;\nconst msg = JSON.stringify(errObj);\nconst lower = msg.toLowerCase();\nconst status = String(errObj.httpCode || errObj.status || errObj.statusCode || raw.statusCode || '');\n\nlet payload = {};\ntry { payload = $('Prepare Upload Payload').last().json; } catch (e) {}\n\nconst isYouTubeQuota =\n  /quotaexceeded|uploadlimitexceeded|resource_exhausted|ratelimitexceeded/.test(lower) ||\n  (status === '429');\nconst isAuth =\n  status === '401' ||\n  /invalid_grant|unauthenticated|unauthorized|token expired|invalid credentials/.test(lower);\nconst isDrive =\n  status === '404' ||\n  (status === '403' && !isYouTubeQuota) ||\n  /file not found|not found|insufficient|cannot access|permission denied|drive/.test(lower);\n\nlet reason;\nlet nextStep;\nif (isYouTubeQuota) {\n  reason = \"YouTube's daily upload limit has been reached.\";\n  nextStep = 'Please try again tomorrow.';\n} else if (isAuth) {\n  reason = 'The YouTube or Google Drive connection expired.';\n  nextStep = 'Please ask the admin to reconnect the account.';\n} else if (isDrive) {\n  reason = 'Could not open the video or thumbnail from Google Drive.';\n  nextStep = 'Please check the file and submit the form again.';\n} else {\n  reason = 'Something unexpected went wrong while processing this video.';\n  nextStep = 'Please ask the admin to check.';\n}\n\nreturn [{\n  json: {\n    submission_id: payload.submission_id || '',\n    target_date: payload.target_date || '',\n    target_time: payload.target_time || '',\n    publish_at_iso: payload.publish_at_iso || '',\n    title: payload.title || 'Untitled video',\n    description: payload.description || '',\n    tags_csv: payload.tags_csv || '',\n    video_file_id: payload.video_file_id || '',\n    thumb_file_id: payload.thumb_file_id || '',\n    uploader: payload.uploader || 'Unknown',\n    created_at: payload.created_at || new Date().toISOString(),\n    video_format: payload.video_format || 'unknown',\n    duration_sec: payload.duration_sec || '',\n    resolution: payload.resolution || '',\n    format_badge: payload.format_badge || 'Video',\n    thumbnail_status: 'failed_needs_review',\n    GROUP_CHAT_ID: payload.GROUP_CHAT_ID || 'REPLACE_WITH_YOUR_ID',\n    is_quota_error: isYouTubeQuota,\n    error_reason: reason,\n    next_step: nextStep,\n  }\n}];"
       },
-      "id": "f2848537-ef79-528c-8616-4e4765b32933",
+      "id": "e6b67806-b740-4c3f-b4c1-1873d2dd3f66",
       "name": "Classify Upload Error",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1560,
-        2340
+        1568,
+        2752
       ]
     },
     {
       "parameters": {
-        "resource": "row",
         "operation": "upsert",
         "dataTableId": {
           "__rl": true,
@@ -2940,8 +2967,8 @@
           "conditions": [
             {
               "keyName": "submission_id",
-              "condition": "eq",
-              "keyValue": "={{ $json.submission_id }}"
+              "keyValue": "={{ $json.submission_id }}",
+              "condition": "eq"
             }
           ]
         },
@@ -2975,7 +3002,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "target_date",
@@ -2984,7 +3012,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "target_time",
@@ -2993,7 +3022,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "publish_at_iso",
@@ -3002,7 +3032,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "title",
@@ -3011,7 +3042,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "description",
@@ -3020,7 +3052,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "tags_csv",
@@ -3029,7 +3062,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "video_file_id",
@@ -3038,7 +3072,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "thumb_file_id",
@@ -3047,7 +3082,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "uploader",
@@ -3056,7 +3092,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "status",
@@ -3065,7 +3102,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "youtube_video_id",
@@ -3074,7 +3112,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "created_at",
@@ -3082,8 +3121,9 @@
               "required": false,
               "defaultMatch": false,
               "display": true,
-              "type": "date",
-              "canBeUsedToMatch": true
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "video_format",
@@ -3092,7 +3132,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "duration_sec",
@@ -3101,7 +3142,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "resolution",
@@ -3110,7 +3152,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "thumbnail_status",
@@ -3119,44 +3162,46 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             }
-          ]
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
         },
         "options": {}
       },
-      "id": "e5d5b3d1-62fe-5484-916a-a6cdc2aad436",
+      "id": "e5c52b9d-3f00-4813-8c90-616e1a848582",
       "name": "Record Error Status",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        1820,
-        2340
+        1824,
+        2752
       ]
     },
     {
       "parameters": {
-        "resource": "message",
-        "operation": "sendMessage",
         "chatId": "={{ $('Classify Upload Error').last().json.GROUP_CHAT_ID }}",
-        "text": "={{ ($('Classify Upload Error').last().json.is_quota_error ? '<b>QUOTA ALERT — Upload Paused (No Retry)</b> ' : '<b>YouTube Upload Error</b> ') + $('Classify Upload Error').last().json.format_badge + '\\nSubmission: ' + $('Classify Upload Error').last().json.submission_id + '\\nTitle: ' + $('Classify Upload Error').last().json.title + '\\nSlot: ' + $('Classify Upload Error').last().json.target_date + ' ' + $('Classify Upload Error').last().json.target_time + ' IST\\nReason: ' + $('Classify Upload Error').last().json.error_reason }}",
+        "text": "={{ '<b>Could not upload this video</b>\\n' + 'Title: ' + $('Classify Upload Error').last().json.title + '\\n' + 'Planned for: ' + $('Classify Upload Error').last().json.target_date + ' at ' + $('Classify Upload Error').last().json.target_time + ' IST\\n\\n' + '<b>What went wrong:</b> ' + $('Classify Upload Error').last().json.error_reason + '\\n' + '<b>What to do next:</b> ' + $('Classify Upload Error').last().json.next_step }}",
         "additionalFields": {
           "appendAttribution": false,
           "parse_mode": "HTML"
         }
       },
-      "id": "b7c6c382-1fb8-50c6-9aab-c5c8d3a4c804",
+      "id": "11c5900c-c542-450e-b370-6815ce1c28ac",
       "name": "Telegram Upload Error Alert",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
         2080,
-        2340
+        2752
       ],
+      "webhookId": "ea51b0c4-abdc-5e2b-8d0b-a2377606e418",
       "credentials": {
         "telegramApi": {
           "id": "",
-          "name": "Telegram Bot API (REPLACE)"
+          "name": "Telegram BOT API (REPLACE)"
         }
       }
     },
@@ -3167,13 +3212,13 @@
         "width": 1280,
         "color": 4
       },
-      "id": "53f19d38-a378-5331-bc00-d6fcd342f5fa",
+      "id": "e9cb69ea-4e27-4f29-b44f-a661163412a5",
       "name": "Lane 3 - WF3 Conflict Resolver",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         0,
-        2740
+        3152
       ]
     },
     {
@@ -3183,19 +3228,19 @@
         ],
         "additionalFields": {}
       },
-      "id": "9922f258-dd74-58fd-a06b-e6357b82d4f7",
+      "id": "4d0a18ad-1a66-4d7c-9fb1-f5b5129f5c82",
       "name": "Telegram Callback Trigger",
       "type": "n8n-nodes-base.telegramTrigger",
       "typeVersion": 1.2,
       "position": [
         0,
-        3140
+        3552
       ],
-      "webhookId": "50adfb0f-5dfb-5fa5-b9e5-674a99bb0ef8",
+      "webhookId": "f13f520c-cec0-50ea-8611-9eaaaa3458a4",
       "credentials": {
         "telegramApi": {
           "id": "",
-          "name": "Telegram Bot API (REPLACE)"
+          "name": "Telegram BOT API (REPLACE)"
         }
       }
     },
@@ -3238,31 +3283,30 @@
         "includeOtherFields": true,
         "options": {}
       },
-      "id": "1aa1125c-7143-56b1-bae2-917ca47e1786",
+      "id": "015e9b80-93c9-46b4-b322-b5b7e68b7e1f",
       "name": "WF3 Config",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        260,
-        3140
+        256,
+        3552
       ]
     },
     {
       "parameters": {
         "jsCode": "const upd = $('Telegram Callback Trigger').first().json || {};\nconst cb = upd.callback_query || {};\nconst cfg = $('WF3 Config').first().json;\n\nconst updateId = String(upd.update_id || cb.id || '');\nconst queryId = String(cb.id || '');\nconst fromId = String((cb.from && cb.from.id) || '');\nconst fromName = String((cb.from && (cb.from.username ? '@' + cb.from.username : cb.from.first_name)) || fromId);\nconst chatId = String((cb.message && cb.message.chat && cb.message.chat.id) || cfg.GROUP_CHAT_ID);\nconst messageId = Number((cb.message && cb.message.message_id) || 0);\nconst data = String(cb.data || '');\n\nconst m = data.match(/^pick:(old|new):([A-Za-z0-9_-]{1,50})$/);\nconst choice = m ? m[1] : '';\nconst conflictId = m ? m[2] : '';\n\nconst admins = String(cfg.ADMIN_USER_IDS || '')\n  .split(',')\n  .map(s => s.trim())\n  .filter(Boolean);\nconst isAdmin = Boolean(fromId && admins.includes(fromId));\n\nreturn [{\n  json: {\n    update_id: updateId,\n    query_id: queryId,\n    from_id: fromId,\n    from_name: fromName,\n    chat_id: chatId,\n    message_id: messageId,\n    callback_data: data,\n    choice,\n    conflict_id: conflictId,\n    valid_payload: Boolean(m),\n    is_admin: isAdmin,\n  }\n}];"
       },
-      "id": "68c9f767-29d0-515a-b67f-38be7ae298af",
+      "id": "2e62edd7-56ee-4f62-8118-4f9f41278eb6",
       "name": "Parse Callback & Admin Check",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        520,
-        3140
+        528,
+        3552
       ]
     },
     {
       "parameters": {
-        "resource": "row",
         "operation": "get",
         "dataTableId": {
           "__rl": true,
@@ -3270,25 +3314,24 @@
           "mode": "list",
           "cachedResultName": "tg_seen_updates"
         },
-        "returnAll": false,
         "matchType": "allConditions",
         "filters": {
           "conditions": [
             {
               "keyName": "update_id",
-              "condition": "eq",
-              "keyValue": "={{ $json.update_id }}"
+              "keyValue": "={{ $json.update_id }}",
+              "condition": "eq"
             }
           ]
         }
       },
-      "id": "f94e6573-5297-5e44-b2e8-a51d6d4943f5",
+      "id": "93250bdb-c1a4-4de4-b8d4-d577775a825a",
       "name": "Check Seen Update ID",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        780,
-        3140
+        784,
+        3552
       ],
       "alwaysOutputData": true
     },
@@ -3317,30 +3360,28 @@
         },
         "options": {}
       },
-      "id": "3b4893d7-613c-53e9-aeb5-e21f8062368a",
+      "id": "d74921e9-3e03-4384-903d-909f8720bff7",
       "name": "Is New Update?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
         1040,
-        3140
+        3552
       ]
     },
     {
       "parameters": {},
-      "id": "2b961840-6cac-59a9-9681-b6ddf30b43cc",
+      "id": "55d89e27-92c5-4938-b495-c767299ced96",
       "name": "Ignore Duplicate Update",
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        1300,
-        2940
+        1296,
+        3344
       ]
     },
     {
       "parameters": {
-        "resource": "row",
-        "operation": "insert",
         "dataTableId": {
           "__rl": true,
           "value": "",
@@ -3352,7 +3393,9 @@
           "value": {
             "update_id": "={{ $('Parse Callback & Admin Check').first().json.update_id }}"
           },
-          "matchingColumns": [],
+          "matchingColumns": [
+            "update_id"
+          ],
           "schema": [
             {
               "id": "update_id",
@@ -3361,19 +3404,22 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             }
-          ]
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
         },
         "options": {}
       },
-      "id": "8566f6a8-328f-5864-8237-d448bea4dbdd",
+      "id": "51c45b18-5c9d-4ffb-8d9a-93cf153a88c7",
       "name": "Record Seen Update ID",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        1300,
-        3140
+        1296,
+        3552
       ]
     },
     {
@@ -3400,68 +3446,67 @@
         },
         "options": {}
       },
-      "id": "33708c67-36bb-528c-94a8-84309fe15e77",
+      "id": "326847bb-61f3-4700-ac8a-1a62bf07c653",
       "name": "Is Authorized Admin?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1560,
-        3140
+        1568,
+        3552
       ]
     },
     {
       "parameters": {
         "resource": "callback",
-        "operation": "answerQuery",
         "queryId": "={{ $('Parse Callback & Admin Check').first().json.query_id }}",
         "additionalFields": {
           "show_alert": true,
-          "text": "Only authorized admins can resolve schedule conflicts."
+          "text": "Only admins can decide which video goes first."
         }
       },
-      "id": "0ff02a01-e5d4-5583-870a-c10dc5739c29",
+      "id": "dbdd5682-afd7-47f0-a03f-972055c04025",
       "name": "Answer Unauthorized Tap",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1820,
-        3360
+        1824,
+        3776
       ],
+      "webhookId": "35cec72a-9ee3-5c2c-8ea8-4834e9b7dd59",
       "credentials": {
         "telegramApi": {
           "id": "",
-          "name": "Telegram Bot API (REPLACE)"
+          "name": "Telegram BOT API (REPLACE)"
         }
       }
     },
     {
       "parameters": {
         "resource": "callback",
-        "operation": "answerQuery",
         "queryId": "={{ $('Parse Callback & Admin Check').first().json.query_id }}",
         "additionalFields": {
           "show_alert": false,
-          "text": "Processing decision..."
+          "text": "Got it! Updating the schedule..."
         }
       },
-      "id": "16e41f2b-a7f8-525a-bc78-eb129332f32f",
+      "id": "91c95765-f04c-440a-b256-b18ea9ce7f31",
       "name": "Answer Callback Spinner",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1820,
-        3140
+        1824,
+        3552
       ],
+      "webhookId": "39a7d67d-8e02-5ab9-b115-e8df3718bdb6",
       "credentials": {
         "telegramApi": {
           "id": "",
-          "name": "Telegram Bot API (REPLACE)"
+          "name": "Telegram BOT API (REPLACE)"
         }
       }
     },
     {
       "parameters": {
-        "resource": "row",
         "operation": "get",
         "dataTableId": {
           "__rl": true,
@@ -3469,25 +3514,24 @@
           "mode": "list",
           "cachedResultName": "pending_conflicts"
         },
-        "returnAll": false,
         "matchType": "allConditions",
         "filters": {
           "conditions": [
             {
               "keyName": "conflict_id",
-              "condition": "eq",
-              "keyValue": "={{ $('Parse Callback & Admin Check').first().json.conflict_id }}"
+              "keyValue": "={{ $('Parse Callback & Admin Check').first().json.conflict_id }}",
+              "condition": "eq"
             }
           ]
         }
       },
-      "id": "167288cb-bd31-509c-a7ec-8dd95298de7b",
+      "id": "aee6fa4b-ac7e-4ab3-b8df-2e44d8402971",
       "name": "Get Pending Conflict",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
         2080,
-        3140
+        3552
       ],
       "alwaysOutputData": true
     },
@@ -3515,45 +3559,43 @@
         },
         "options": {}
       },
-      "id": "0e71e0b8-77fd-59bc-bf76-75073965c6aa",
+      "id": "6b66a2f1-c1d8-460c-bab2-60147ce94d0e",
       "name": "Is Status Still Waiting?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2340,
-        3140
+        2336,
+        3552
       ]
     },
     {
       "parameters": {
-        "resource": "message",
         "operation": "editMessageText",
         "chatId": "={{ $('Parse Callback & Admin Check').first().json.chat_id }}",
         "messageId": "={{ $('Parse Callback & Admin Check').first().json.message_id }}",
-        "text": "={{ 'This conflict was already resolved' + ($json.resolved_by ? ' by ' + $json.resolved_by : '') + '.' }}",
-        "replyMarkup": "none",
+        "text": "={{ 'Already handled' + ($json.resolved_by ? ' by ' + $json.resolved_by : '') + '.' }}",
         "additionalFields": {
           "parse_mode": "HTML"
         }
       },
-      "id": "40557a8f-4438-5b29-8540-cc251084c660",
+      "id": "36a944c7-fdc5-4702-a419-8c3bf0907dfc",
       "name": "Edit Already Resolved",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        2600,
-        3360
+        2608,
+        3776
       ],
+      "webhookId": "1c48f795-ee94-574b-ad64-5c51808ad91b",
       "credentials": {
         "telegramApi": {
           "id": "",
-          "name": "Telegram Bot API (REPLACE)"
+          "name": "Telegram BOT API (REPLACE)"
         }
       }
     },
     {
       "parameters": {
-        "resource": "row",
         "operation": "update",
         "dataTableId": {
           "__rl": true,
@@ -3566,13 +3608,13 @@
           "conditions": [
             {
               "keyName": "conflict_id",
-              "condition": "eq",
-              "keyValue": "={{ $('Parse Callback & Admin Check').first().json.conflict_id }}"
+              "keyValue": "={{ $('Parse Callback & Admin Check').first().json.conflict_id }}",
+              "condition": "eq"
             },
             {
               "keyName": "status",
-              "condition": "eq",
-              "keyValue": "waiting"
+              "keyValue": "waiting",
+              "condition": "eq"
             }
           ]
         },
@@ -3591,7 +3633,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "resolved_by",
@@ -3600,24 +3643,26 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             }
-          ]
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
         },
         "options": {}
       },
-      "id": "b2ac3e18-3375-5ae0-8cb8-d5f63055db47",
+      "id": "6d870416-684f-472f-84b8-8f4a0cd74c66",
       "name": "Lock Conflict as Resolved",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        2600,
-        3140
+        2608,
+        3552
       ]
     },
     {
       "parameters": {
-        "resource": "row",
         "operation": "get",
         "dataTableId": {
           "__rl": true,
@@ -3627,27 +3672,27 @@
         },
         "returnAll": true
       },
-      "id": "a4b609a3-8f42-5003-a3e5-73acdf37b939",
+      "id": "08543cbd-bda1-4a84-9e4e-4e0534d00edd",
       "name": "Get Scheduled Videos",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        2860,
-        3140
+        2864,
+        3552
       ],
       "alwaysOutputData": true
     },
     {
       "parameters": {
-        "jsCode": "const rows = $input.all().map(i => i.json).filter(r => r && r.submission_id);\nconst cb = $('Parse Callback & Admin Check').first().json;\nconst conflict = $('Get Pending Conflict').first().json;\nconst cfg = $('WF3 Config').first().json;\n\nlet ids = { old_id: '', new_id: '' };\ntry { ids = JSON.parse(conflict.candidate_ids_json || '{}'); } catch (e) {}\n\nconst oldRow = rows.find(r => r.submission_id === ids.old_id);\nconst newRow = rows.find(r => r.submission_id === ids.new_id);\n\nconst winner = cb.choice === 'old' ? oldRow : newRow;\nconst runnerUp = cb.choice === 'old' ? newRow : oldRow;\n\nif (!winner || !runnerUp) {\n  throw new Error('Could not locate both conflicting submissions in scheduled_videos.');\n}\n\nconst activeStatuses = new Set(['queued', 'conflict', 'scheduled', 'published']);\nconst occupied = new Set(\n  rows\n    .filter(r => activeStatuses.has(String(r.status || '').toLowerCase()))\n    .map(r => `${r.target_date}|${r.target_time}`)\n);\noccupied.add(`${conflict.target_date}|${conflict.target_time}`);\n\nfunction nextOpenDaySameTime(dateStr, timeStr) {\n  const base = new Date(`${dateStr}T00:00:00Z`);\n  const pad = n => String(n).padStart(2, '0');\n  for (let d = 1; d <= 365; d++) {\n    const dt = new Date(base.getTime() + d * 86400000);\n    const cand = `${dt.getUTCFullYear()}-${pad(dt.getUTCMonth() + 1)}-${pad(dt.getUTCDate())}`;\n    if (!occupied.has(`${cand}|${timeStr}`)) return cand;\n  }\n  throw new Error('No open slot found in next 365 days.');\n}\n\nfunction badgeFor(r) {\n  const fmt = String(r.video_format || 'unknown');\n  const dur = r.duration_sec ? Number(r.duration_sec) : null;\n  const lbl = dur !== null && !isNaN(dur)\n    ? `${Math.floor(Math.round(dur) / 60)}:${String(Math.round(dur) % 60).padStart(2, '0')}`\n    : '';\n  if (fmt === 'short') return `[SHORT${lbl ? ' • ' + lbl : ''}]`;\n  if (fmt === 'normal') return `[VIDEO${lbl ? ' • ' + lbl : ''}]`;\n  return `[FORMAT CHECK${lbl ? ' • ' + lbl : ''}]`;\n}\n\nconst nowMs = Date.now();\nconst winIso = `${conflict.target_date}T${conflict.target_time}:00+05:30`;\nconst winMode = Date.parse(winIso) <= nowMs ? 'public_now' : 'scheduled';\nconst shiftedDate = nextOpenDaySameTime(conflict.target_date, conflict.target_time);\nconst shiftedIso = `${shiftedDate}T${conflict.target_time}:00+05:30`;\n\nconst winNeedsUpload = !winner.youtube_video_id;\nconst runNeedsUpload = !runnerUp.youtube_video_id;\nconst winBadge = badgeFor(winner);\nconst runBadge = badgeFor(runnerUp);\nconst alreadyNote = (!winNeedsUpload || !runNeedsUpload)\n  ? '\\nNote: Already-uploaded video was NOT re-uploaded (quota protected). Update publishAt in YouTube Studio if its slot shifted.'\n  : '';\n\nconst summary =\n  `Winner: ${winBadge} ${winner.title} -> ${conflict.target_date} ${conflict.target_time} IST\\n` +\n  `Shifted: ${runBadge} ${runnerUp.title} -> ${shiftedDate} ${conflict.target_time} IST${alreadyNote}`;\n\nfunction pack(row, role, needsUpload, tDate, tTime, mode, pIso) {\n  const fmt = String(row.video_format || 'unknown');\n  return {\n    json: {\n      role,\n      needs_upload: needsUpload,\n      submission_id: row.submission_id,\n      target_date: tDate,\n      target_time: tTime,\n      publish_mode: mode,\n      publish_at_iso: pIso,\n      title: row.title,\n      description: row.description,\n      tags_csv: row.tags_csv,\n      video_file_id: row.video_file_id,\n      thumb_file_id: row.thumb_file_id,\n      uploader: row.uploader,\n      created_at: row.created_at || new Date().toISOString(),\n      video_format: fmt,\n      duration_sec: String(row.duration_sec || ''),\n      resolution: String(row.resolution || ''),\n      format_warnings: '',\n      format_badge: badgeFor(row),\n      recommended_url_prefix: fmt === 'short' ? 'https://youtube.com/shorts/' : 'https://youtu.be/',\n      thumbnail_orientation_note: '',\n      GROUP_CHAT_ID: cfg.GROUP_CHAT_ID,\n      POSTED_FOLDER_ID: cfg.POSTED_FOLDER_ID,\n      DEFAULT_TIMEZONE: cfg.DEFAULT_TIMEZONE,\n      DEFAULT_CATEGORY_ID: cfg.DEFAULT_CATEGORY_ID,\n      resolved_summary: summary,\n    }\n  };\n}\n\nreturn [\n  pack(winner, 'winner', winNeedsUpload, conflict.target_date, conflict.target_time, winMode, winMode === 'scheduled' ? winIso : ''),\n  pack(runnerUp, 'runner_up', runNeedsUpload, shiftedDate, conflict.target_time, 'scheduled', shiftedIso),\n];"
+        "jsCode": "const rows = $input.all().map(i => i.json).filter(r => r && r.submission_id);\nconst cb = $('Parse Callback & Admin Check').first().json;\nconst conflict = $('Get Pending Conflict').first().json;\nconst cfg = $('WF3 Config').first().json;\n\nlet ids = { old_id: '', new_id: '' };\ntry { ids = JSON.parse(conflict.candidate_ids_json || '{}'); } catch (e) {}\n\nconst oldRow = rows.find(r => r.submission_id === ids.old_id);\nconst newRow = rows.find(r => r.submission_id === ids.new_id);\n\nconst winner = cb.choice === 'old' ? oldRow : newRow;\nconst runnerUp = cb.choice === 'old' ? newRow : oldRow;\n\nif (!winner || !runnerUp) {\n  throw new Error('Could not locate both conflicting submissions in scheduled_videos.');\n}\n\nconst activeStatuses = new Set(['queued', 'conflict', 'scheduled', 'published']);\nconst occupied = new Set(\n  rows\n    .filter(r => activeStatuses.has(String(r.status || '').toLowerCase()))\n    .map(r => `${r.target_date}|${r.target_time}`)\n);\noccupied.add(`${conflict.target_date}|${conflict.target_time}`);\n\nfunction nextOpenDaySameTime(dateStr, timeStr) {\n  const base = new Date(`${dateStr}T00:00:00Z`);\n  const pad = n => String(n).padStart(2, '0');\n  for (let d = 1; d <= 365; d++) {\n    const dt = new Date(base.getTime() + d * 86400000);\n    const cand = `${dt.getUTCFullYear()}-${pad(dt.getUTCMonth() + 1)}-${pad(dt.getUTCDate())}`;\n    if (!occupied.has(`${cand}|${timeStr}`)) return cand;\n  }\n  throw new Error('No open slot found in next 365 days.');\n}\n\nfunction badgeFor(r) {\n  const fmt = String(r.video_format || 'unknown');\n  const dur = r.duration_sec ? Number(r.duration_sec) : null;\n  const lbl = dur !== null && !isNaN(dur)\n    ? `${Math.floor(Math.round(dur) / 60)}:${String(Math.round(dur) % 60).padStart(2, '0')}`\n    : '';\n  if (fmt === 'short') return `Short${lbl ? ' (' + lbl + ')' : ''}`;\n  if (fmt === 'borderline_short') return `Vertical video${lbl ? ' (' + lbl + ')' : ''}`;\n  return `Video${lbl ? ' (' + lbl + ')' : ''}`;\n}\n\nconst nowMs = Date.now();\nconst winIso = `${conflict.target_date}T${conflict.target_time}:00+05:30`;\nconst winMode = Date.parse(winIso) <= nowMs ? 'public_now' : 'scheduled';\nconst shiftedDate = nextOpenDaySameTime(conflict.target_date, conflict.target_time);\nconst shiftedIso = `${shiftedDate}T${conflict.target_time}:00+05:30`;\n\nconst winNeedsUpload = !winner.youtube_video_id;\nconst runNeedsUpload = !runnerUp.youtube_video_id;\nconst winBadge = badgeFor(winner);\nconst runBadge = badgeFor(runnerUp);\nconst alreadyNote = (!winNeedsUpload || !runNeedsUpload)\n  ? '\\n\\nHeads-up: One of these videos was already uploaded to YouTube, so we did not upload it twice. If its day changed, please update its go-live date in YouTube Studio.'\n  : '';\n\nconst summary =\n  `<b>Going first:</b> ${winner.title || 'Untitled'} (${winBadge})\\n` +\n  `New time: ${conflict.target_date} at ${conflict.target_time} IST\\n\\n` +\n  `<b>Moved to next open day:</b> ${runnerUp.title || 'Untitled'} (${runBadge})\\n` +\n  `New time: ${shiftedDate} at ${conflict.target_time} IST${alreadyNote}`;\n\nfunction pack(row, role, needsUpload, tDate, tTime, mode, pIso) {\n  const fmt = String(row.video_format || 'unknown');\n  return {\n    json: {\n      role,\n      needs_upload: needsUpload,\n      submission_id: row.submission_id,\n      target_date: tDate,\n      target_time: tTime,\n      publish_mode: mode,\n      publish_at_iso: pIso,\n      title: row.title,\n      description: row.description,\n      tags_csv: row.tags_csv,\n      video_file_id: row.video_file_id,\n      thumb_file_id: row.thumb_file_id,\n      uploader: row.uploader,\n      created_at: row.created_at || new Date().toISOString(),\n      video_format: fmt,\n      duration_sec: String(row.duration_sec || ''),\n      resolution: String(row.resolution || ''),\n      format_warnings: '',\n      format_badge: badgeFor(row),\n      recommended_url_prefix: fmt === 'short' ? 'https://youtube.com/shorts/' : 'https://youtu.be/',\n      thumbnail_orientation_note: '',\n      GROUP_CHAT_ID: cfg.GROUP_CHAT_ID,\n      POSTED_FOLDER_ID: cfg.POSTED_FOLDER_ID,\n      DEFAULT_TIMEZONE: cfg.DEFAULT_TIMEZONE,\n      DEFAULT_CATEGORY_ID: cfg.DEFAULT_CATEGORY_ID,\n      resolved_summary: summary,\n    }\n  };\n}\n\nreturn [\n  pack(winner, 'winner', winNeedsUpload, conflict.target_date, conflict.target_time, winMode, winMode === 'scheduled' ? winIso : ''),\n  pack(runnerUp, 'runner_up', runNeedsUpload, shiftedDate, conflict.target_time, 'scheduled', shiftedIso),\n];"
       },
-      "id": "64a9aba5-55d0-5a52-852e-c14090b47df2",
+      "id": "aeeead28-6ab0-451e-ac49-bd0e9cc06e5a",
       "name": "Pick Winner & Shift Runner-Up",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         3120,
-        3140
+        3552
       ]
     },
     {
@@ -3656,39 +3701,38 @@
         "destinationFieldName": "decisions",
         "options": {}
       },
-      "id": "7a4cc1a3-b858-5068-b6df-55b1587196b9",
+      "id": "5f74dade-ef50-415f-af4f-78b5f558944d",
       "name": "Aggregate Once for Edit",
       "type": "n8n-nodes-base.aggregate",
       "typeVersion": 1,
       "position": [
-        3380,
-        2940
+        3376,
+        3344
       ]
     },
     {
       "parameters": {
-        "resource": "message",
         "operation": "editMessageText",
         "chatId": "={{ $('Parse Callback & Admin Check').first().json.chat_id }}",
         "messageId": "={{ $('Parse Callback & Admin Check').first().json.message_id }}",
-        "text": "={{ '<b>Conflict Resolved</b>\\nBy: ' + $('Parse Callback & Admin Check').first().json.from_name + '\\nConflict ID: <code>' + $('Parse Callback & Admin Check').first().json.conflict_id + '</code>\\n\\n' + $('Pick Winner & Shift Runner-Up').first().json.resolved_summary }}",
-        "replyMarkup": "none",
+        "text": "={{ '<b>Schedule updated!</b>\\n' + 'Decided by: ' + $('Parse Callback & Admin Check').first().json.from_name + '\\n\\n' + $('Pick Winner & Shift Runner-Up').first().json.resolved_summary }}",
         "additionalFields": {
           "parse_mode": "HTML"
         }
       },
-      "id": "845d2307-849e-5e57-aee1-fe0888f8d8dd",
+      "id": "88ce52db-02bf-4691-bb63-31e30c8378bc",
       "name": "Edit Original Telegram Message",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        3640,
-        2940
+        3648,
+        3344
       ],
+      "webhookId": "5d0438ff-1126-5a68-b2d1-44c67ed5990c",
       "credentials": {
         "telegramApi": {
           "id": "",
-          "name": "Telegram Bot API (REPLACE)"
+          "name": "Telegram BOT API (REPLACE)"
         }
       }
     },
@@ -3716,18 +3760,17 @@
         },
         "options": {}
       },
-      "id": "ff814dc3-54b3-524f-9f1f-19d7abc51f37",
+      "id": "74deb4f3-ed49-4a09-9486-c744debc81c4",
       "name": "Needs YouTube Upload?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3380,
-        3140
+        3376,
+        3552
       ]
     },
     {
       "parameters": {
-        "resource": "row",
         "operation": "update",
         "dataTableId": {
           "__rl": true,
@@ -3740,8 +3783,8 @@
           "conditions": [
             {
               "keyName": "submission_id",
-              "condition": "eq",
-              "keyValue": "={{ $json.submission_id }}"
+              "keyValue": "={{ $json.submission_id }}",
+              "condition": "eq"
             }
           ]
         },
@@ -3761,7 +3804,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "target_time",
@@ -3770,7 +3814,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             },
             {
               "id": "publish_at_iso",
@@ -3779,19 +3824,22 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             }
-          ]
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
         },
         "options": {}
       },
-      "id": "a98e5a1c-1505-5248-8c95-9077c05a4ed1",
+      "id": "8bd5edc9-e1b9-4473-813f-d13db583aa24",
       "name": "Update Already Uploaded Slot",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        3640,
-        3360
+        3648,
+        3776
       ]
     },
     {
@@ -3801,13 +3849,13 @@
         "width": 1280,
         "color": 4
       },
-      "id": "d946dd84-249f-5285-8ada-8f62c04b7839",
+      "id": "b0e94dbf-93e0-4210-ab74-64924cbdc8b2",
       "name": "Lane 4 - WF4a Live Tracker",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         0,
-        3760
+        4176
       ]
     },
     {
@@ -3821,13 +3869,13 @@
           ]
         }
       },
-      "id": "438d1a75-7c5d-5c33-ac0e-2ec621e09246",
+      "id": "1c5c6e18-9c36-4ed2-b19f-532bbb9288ac",
       "name": "Every 30 Minutes (IST)",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
         0,
-        3950
+        4368
       ]
     },
     {
@@ -3847,47 +3895,32 @@
               "type": "number"
             },
             {
-              "id": "5db71580-65ee-516c-85c7-8fe64ea22b0f",
-              "name": "TRACKER_COOLDOWN_HOURS",
-              "value": 6,
-              "type": "number"
-            },
-            {
-              "id": "971d7223-06c9-50c4-9449-29dc12529896",
+              "id": "4f55d3a0-7c6e-5f30-94ca-53a4249400ee",
               "name": "DEFAULT_TIMEZONE",
               "value": "Asia/Kolkata",
               "type": "string"
+            },
+            {
+              "id": "c9f2a628-f320-5b32-84bc-c0644888a164",
+              "name": "TRACKER_COOLDOWN_HOURS",
+              "value": 6,
+              "type": "number"
             }
           ]
         },
-        "includeOtherFields": false,
         "options": {}
       },
-      "id": "e394d025-28fc-588e-805f-607a62340528",
+      "id": "4a3adf4f-e138-44ba-81e3-168ec330ac59",
       "name": "WF4a Config",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        260,
-        3950
+        256,
+        4368
       ]
     },
     {
       "parameters": {
-        "jsCode": "// Gates YouTube videos.list polling using workflow static data (persists on active/published runs).\n// After an error, pauses polling for 6 hours (TRACKER_COOLDOWN_HOURS) without affecting conflict reminders.\nconst staticData = $getWorkflowStaticData('global');\nconst nowMs = Date.now();\nconst cooldownUntil = Number(staticData.yt_tracker_cooldown_until || 0);\n\nif (cooldownUntil > nowMs) {\n  const minsLeft = Math.ceil((cooldownUntil - nowMs) / 60000);\n  console.log(`YouTube tracker on cooldown for ${minsLeft} more minute(s). Skipping videos.list poll.`);\n  return [];\n}\n\nreturn $input.all();"
-      },
-      "id": "bc81f8d9-bdba-5fe0-9673-45ab71820b7b",
-      "name": "Check Tracker Cooldown",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        520,
-        3950
-      ]
-    },
-    {
-      "parameters": {
-        "resource": "row",
         "operation": "get",
         "dataTableId": {
           "__rl": true,
@@ -3895,25 +3928,25 @@
           "mode": "list",
           "cachedResultName": "scheduled_videos"
         },
-        "returnAll": true,
         "matchType": "allConditions",
         "filters": {
           "conditions": [
             {
               "keyName": "status",
-              "condition": "eq",
-              "keyValue": "scheduled"
+              "keyValue": "scheduled",
+              "condition": "eq"
             }
           ]
-        }
+        },
+        "returnAll": true
       },
-      "id": "312f37a9-43b6-59bc-8c98-f07b1cfdf706",
+      "id": "8622ba23-8f55-43d9-b60e-0d9fa3c6d732",
       "name": "Get Scheduled Videos (Tracker)",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        780,
-        3950
+        784,
+        4368
       ],
       "alwaysOutputData": true
     },
@@ -3921,55 +3954,53 @@
       "parameters": {
         "jsCode": "const rows = $input.all().map(i => i.json).filter(r => r && r.youtube_video_id);\nconst chunks = [];\nfor (let i = 0; i < rows.length; i += 50) {\n  const slice = rows.slice(i, i + 50);\n  chunks.push({ json: { ids_csv: slice.map(r => r.youtube_video_id).join(',') } });\n}\nreturn chunks;"
       },
-      "id": "50a7da40-ea82-5f9f-8bac-4bd422403bf1",
+      "id": "1c30eb20-ebbc-4fd7-b12c-490aa1d6c31b",
       "name": "Batch Video IDs (50 max)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         1040,
-        3950
+        4368
       ]
     },
     {
       "parameters": {
-        "method": "GET",
         "url": "=https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id={{ encodeURIComponent($json.ids_csv) }}",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "youTubeOAuth2Api",
         "options": {}
       },
-      "id": "f7188e1f-9201-5abb-9999-a44f87e76c6a",
+      "id": "65a0f0f1-5deb-4eb9-8ac8-49356dcb367c",
       "name": "YouTube videos.list (1 unit)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1300,
-        3950
+        1296,
+        4368
       ],
-      "onError": "continueErrorOutput",
       "credentials": {
         "youTubeOAuth2Api": {
           "id": "",
-          "name": "YouTube OAuth2 API (REPLACE)"
+          "name": "YouTube account (REPLACE)"
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
         "jsCode": "// Reset any active YouTube tracker cooldown / alert flag upon a successful videos.list call\nconst staticData = $getWorkflowStaticData('global');\nif (staticData.yt_tracker_cooldown_until || staticData.yt_tracker_alerted) {\n  staticData.yt_tracker_cooldown_until = 0;\n  staticData.yt_tracker_alerted = false;\n  staticData.yt_tracker_last_error = '';\n}\n\nconst resp = $input.first().json || {};\nconst items = Array.isArray(resp.items) ? resp.items : [];\nconst scheduledRows = $('Get Scheduled Videos (Tracker)').all().map(i => i.json);\nconst live = [];\nfor (const v of items) {\n  if (v.status && v.status.privacyStatus === 'public') {\n    const match = scheduledRows.find(r => r.youtube_video_id === v.id) || {};\n    const fmt = String(match.video_format || 'unknown');\n    const dur = match.duration_sec ? Number(match.duration_sec) : null;\n    const lbl = dur !== null && !isNaN(dur)\n      ? `${Math.floor(Math.round(dur) / 60)}:${String(Math.round(dur) % 60).padStart(2, '0')}`\n      : '';\n    const badge = fmt === 'short'\n      ? `Short${lbl ? ' (' + lbl + ')' : ''}`\n      : fmt === 'borderline_short'\n        ? `Vertical video${lbl ? ' (' + lbl + ')' : ''}`\n        : `Video${lbl ? ' (' + lbl + ')' : ''}`;\n    const urlPrefix = fmt === 'short' ? 'https://youtube.com/shorts/' : 'https://youtu.be/';\n    live.push({\n      json: {\n        youtube_video_id: v.id,\n        submission_id: match.submission_id || '',\n        title: (v.snippet && v.snippet.title) || match.title || 'Video',\n        uploader: match.uploader || 'Team',\n        video_format: fmt,\n        format_badge: badge,\n        live_url: urlPrefix + v.id,\n      }\n    });\n  }\n}\nreturn live;"
       },
-      "id": "b3017dbe-fb1e-59cd-9eeb-e7f3136ab900",
+      "id": "8e0e8b32-18fc-4309-bd23-c204a2a3b208",
       "name": "Find Newly Public Videos",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1560,
-        3950
+        1568,
+        4368
       ]
     },
     {
       "parameters": {
-        "resource": "row",
         "operation": "update",
         "dataTableId": {
           "__rl": true,
@@ -3982,8 +4013,8 @@
           "conditions": [
             {
               "keyName": "youtube_video_id",
-              "condition": "eq",
-              "keyValue": "={{ $json.youtube_video_id }}"
+              "keyValue": "={{ $json.youtube_video_id }}",
+              "condition": "eq"
             }
           ]
         },
@@ -4001,64 +4032,51 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "readOnly": false,
+              "removed": false
             }
-          ]
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
         },
         "options": {}
       },
-      "id": "90fa407a-22fe-55a0-9a5c-386f4e33d4ca",
+      "id": "30241bb0-4440-4479-915c-8f54508c5031",
       "name": "Mark Video Published",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        1820,
-        3950
+        1824,
+        4368
       ]
     },
     {
       "parameters": {
-        "resource": "message",
-        "operation": "sendMessage",
         "chatId": "={{ $('WF4a Config').first().json.GROUP_CHAT_ID }}",
-        "text": "={{ '<b>Your video is now LIVE!</b>\\nTitle: ' + $('Find Newly Public Videos').item.json.title + ' (' + $('Find Newly Public Videos').item.json.format_badge + ')\\nBy: ' + $('Find Newly Public Videos').item.json.uploader + '\\nWatch: ' + $('Find Newly Public Videos').item.json.live_url }}",
+        "text": "={{ '<b>Your video is now LIVE!</b>\\n' + 'Title: ' + $('Find Newly Public Videos').item.json.title + ' (' + $('Find Newly Public Videos').item.json.format_badge + ')\\n' + 'By: ' + $('Find Newly Public Videos').item.json.uploader + '\\n' + 'Watch: ' + $('Find Newly Public Videos').item.json.live_url }}",
         "additionalFields": {
           "appendAttribution": false,
           "parse_mode": "HTML"
         }
       },
-      "id": "aeba8d45-662c-5f49-92bd-71bbaef601a6",
+      "id": "5881788c-a593-4265-b1e4-db486c4723de",
       "name": "Telegram: Went LIVE",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
         2080,
-        3950
+        4368
       ],
+      "webhookId": "43162ca8-fc74-5ffc-8bbe-cc38a31bd8b6",
       "credentials": {
         "telegramApi": {
           "id": "",
-          "name": "Telegram Bot API (REPLACE)"
+          "name": "Telegram BOT API (REPLACE)"
         }
       }
     },
     {
       "parameters": {
-        "jsCode": "// Sets a 6-hour pause on YouTube tracker polling and passes ONLY the 1st error to Telegram\n// until a subsequent successful videos.list call resets the alert flag.\nlet cfg = {};\ntry { cfg = $('WF4a Config').first().json || {}; } catch (e) {}\nconst COOLDOWN_HOURS = Number(cfg.TRACKER_COOLDOWN_HOURS || 6);\n\nconst staticData = $getWorkflowStaticData('global');\nconst nowMs = Date.now();\nconst alreadyAlerted = Boolean(staticData.yt_tracker_alerted);\n\n// Extend/set cooldown window on every error\nstaticData.yt_tracker_cooldown_until = nowMs + COOLDOWN_HOURS * 60 * 60 * 1000;\n\nconst raw = $input.first().json || {};\nconst msg = JSON.stringify(raw);\nconst isQuota = /quotaexceeded|resource_exhausted|uploadlimitexceeded/i.test(msg);\nconst isAuth = /\\b401\\b|invalid_grant|unauthenticated|unauthorized|token expired/i.test(msg);\n\nlet error_reason = 'Something unexpected went wrong while checking YouTube.';\nlet next_step = `Checking is paused for ${COOLDOWN_HOURS} hours, then we will try again automatically.`;\nif (isQuota) {\n  error_reason = \"YouTube's daily limit has been reached.\";\n  next_step = `Checking is paused for ${COOLDOWN_HOURS} hours to protect your quota. We will try again automatically.`;\n} else if (isAuth) {\n  error_reason = 'The YouTube connection expired.';\n  next_step = `Please ask the admin to reconnect the YouTube account. Checking is paused for ${COOLDOWN_HOURS} hours.`;\n}\n\nstaticData.yt_tracker_last_error = error_reason;\n\n// Block repeat Telegram pings until a successful videos.list call resets yt_tracker_alerted\nif (alreadyAlerted) {\n  return [];\n}\n\nstaticData.yt_tracker_alerted = true;\nconst cooldownUntilIst = new Date(staticData.yt_tracker_cooldown_until + 5.5 * 3600 * 1000)\n  .toISOString()\n  .replace('T', ' ')\n  .slice(0, 16) + ' IST';\n\nreturn [{\n  json: {\n    error_reason,\n    next_step,\n    cooldown_hours: COOLDOWN_HOURS,\n    cooldown_until_ist: cooldownUntilIst,\n    is_quota_error: isQuota,\n  }\n}];"
-      },
-      "id": "6a5fa76e-17e5-5258-a6b1-b4b341d4ba5a",
-      "name": "Set Cooldown & Alert Once",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1560,
-        4140
-      ]
-    },
-    {
-      "parameters": {
-        "resource": "message",
-        "operation": "sendMessage",
         "chatId": "={{ $('WF4a Config').first().json.GROUP_CHAT_ID }}",
         "text": "={{ '<b>Quick hiccup checking live videos</b>\\n\\n<b>What went wrong:</b> ' + $json.error_reason + '\\n<b>What to do next:</b> ' + $json.next_step + '\\n\\n<i>Next check after: ' + $json.cooldown_until_ist + '</i>' }}",
         "additionalFields": {
@@ -4066,24 +4084,24 @@
           "parse_mode": "HTML"
         }
       },
-      "id": "e7795d2a-c99b-5c4f-9a33-a03573b2335c",
+      "id": "7569e75e-945a-4a41-8ea0-5cfbf11a9d10",
       "name": "Telegram Tracker Error",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1820,
-        4140
+        1824,
+        4544
       ],
+      "webhookId": "c1d64e66-839c-57e2-83a4-27c7329f41ab",
       "credentials": {
         "telegramApi": {
           "id": "",
-          "name": "Telegram Bot API (REPLACE)"
+          "name": "Telegram account (REPLACE)"
         }
       }
     },
     {
       "parameters": {
-        "resource": "row",
         "operation": "get",
         "dataTableId": {
           "__rl": true,
@@ -4091,25 +4109,25 @@
           "mode": "list",
           "cachedResultName": "pending_conflicts"
         },
-        "returnAll": true,
         "matchType": "allConditions",
         "filters": {
           "conditions": [
             {
               "keyName": "status",
-              "condition": "eq",
-              "keyValue": "waiting"
+              "keyValue": "waiting",
+              "condition": "eq"
             }
           ]
-        }
+        },
+        "returnAll": true
       },
-      "id": "66bcfbce-a690-53b7-b372-6e151ff53fac",
+      "id": "30c99077-105f-4b6c-82ea-4231233bf673",
       "name": "Get Waiting Conflicts",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        520,
-        4320
+        528,
+        4736
       ],
       "alwaysOutputData": true
     },
@@ -4117,38 +4135,37 @@
       "parameters": {
         "jsCode": "const rows = $input.all().map(i => i.json).filter(r => r && r.conflict_id && r.status === 'waiting');\nconst windowMin = Number($('WF4a Config').first().json.REMINDER_WINDOW_MINUTES || 120);\nconst nowMs = Date.now();\nconst urgent = [];\nfor (const r of rows) {\n  if (!r.target_date || !r.target_time) continue;\n  const slotMs = Date.parse(`${r.target_date}T${r.target_time}:00+05:30`);\n  if (isNaN(slotMs)) continue;\n  const minsLeft = Math.round((slotMs - nowMs) / 60000);\n  if (minsLeft > 0 && minsLeft <= windowMin) {\n    urgent.push({\n      json: {\n        conflict_id: r.conflict_id,\n        target_date: r.target_date,\n        target_time: r.target_time,\n        minutes_left: minsLeft,\n      }\n    });\n  }\n}\nreturn urgent;"
       },
-      "id": "0198a851-4b61-502c-b974-69ad454261f7",
+      "id": "c7606e45-127b-4fff-9364-88c0cfdcace5",
       "name": "Find Urgent Conflicts (<2h)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        780,
-        4320
+        784,
+        4736
       ]
     },
     {
       "parameters": {
-        "resource": "message",
-        "operation": "sendMessage",
         "chatId": "={{ $('WF4a Config').first().json.GROUP_CHAT_ID }}",
-        "text": "={{ '<b>Friendly reminder — please pick a video soon</b>\\nTime slot: ' + $json.target_date + ' at ' + $json.target_time + ' IST\\nGoing live in about <b>' + $json.minutes_left + ' minutes</b>.\\n\\n<b>What to do next:</b> Please scroll up to the conflict message and tap <b>Keep Existing</b> or <b>Use New</b>.' }}",
+        "text": "={{ '<b>Friendly reminder — please pick a video soon</b>\\n' + 'Time slot: ' + $json.target_date + ' at ' + $json.target_time + ' IST\\n' + 'Going live in about <b>' + $json.minutes_left + ' minutes</b>.\\n\\n' + '<b>What to do next:</b> Please scroll up to the conflict message and tap <b>Keep Existing</b> or <b>Use New</b>.' }}",
         "additionalFields": {
           "appendAttribution": false,
           "parse_mode": "HTML"
         }
       },
-      "id": "898a59e1-40a9-55c9-b0af-01ed35fa4d47",
+      "id": "a2cb5367-3c74-499f-940c-98b7157bbc70",
       "name": "Telegram Unresolved Reminder",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
         1040,
-        4320
+        4736
       ],
+      "webhookId": "f33673a9-9b9e-5f17-a702-38e3f774b791",
       "credentials": {
         "telegramApi": {
           "id": "",
-          "name": "Telegram Bot API (REPLACE)"
+          "name": "Telegram BOT API (REPLACE)"
         }
       }
     },
@@ -4159,24 +4176,24 @@
         "width": 980,
         "color": 3
       },
-      "id": "4e9bf098-099f-5772-a00d-2a3944d74170",
+      "id": "6aa5502e-1f93-423b-9566-28f9551b35a1",
       "name": "Lane 5 - WF4b Error Alarm",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         0,
-        4720
+        5136
       ]
     },
     {
       "parameters": {},
-      "id": "3e714ada-96cf-517d-a179-34e38d8fe55d",
+      "id": "414226b2-e2dd-4c9a-8643-8c027c347b81",
       "name": "Error Trigger",
       "type": "n8n-nodes-base.errorTrigger",
       "typeVersion": 1,
       "position": [
         0,
-        4920
+        5328
       ]
     },
     {
@@ -4200,32 +4217,30 @@
         "includeOtherFields": true,
         "options": {}
       },
-      "id": "5af11d04-6ef5-5561-9736-c12a2c0b7f7f",
+      "id": "8a984062-c388-4c13-ab92-24b4f97e7f73",
       "name": "WF4b Config",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        260,
-        4920
+        256,
+        5328
       ]
     },
     {
       "parameters": {
-        "jsCode": "const data = $input.first().json || {};\nconst wfName = (data.workflow && data.workflow.name) || 'All-in-One YouTube Publisher';\nconst execId = (data.execution && data.execution.id) || 'N/A';\nconst execUrl = (data.execution && data.execution.url) || '';\nconst lastNode = (data.execution && data.execution.lastNodeExecuted) || 'Unknown Node';\nconst rawMsg = (data.execution && data.execution.error && data.execution.error.message) || JSON.stringify(data.execution || data);\nconst safeMsg = String(rawMsg).replace(/[<>]/g, '').slice(0, 1200);\nconst isQuota = /429|RESOURCE_EXHAUSTED|rateLimitExceeded|quotaExceeded/i.test(safeMsg);\nconst header = isQuota ? 'QUOTA / RATE LIMIT ALERT' : 'Workflow Error Alert';\nconst text =\n  `<b>${header}</b>\\n` +\n  `Workflow: ${wfName}\\n` +\n  `Node: ${lastNode}\\n` +\n  `Execution ID: <code>${execId}</code>\\n` +\n  (execUrl ? `Link: ${execUrl}\\n` : '') +\n  `\\nError:\\n<code>${safeMsg}</code>`;\nreturn [{ json: { text: text.slice(0, 4000), is_quota: isQuota } }];"
+        "jsCode": "const data = $input.first().json || {};\nconst execId = (data.execution && data.execution.id) || 'N/A';\nconst lastNode = String((data.execution && data.execution.lastNodeExecuted) || '');\nconst rawMsg = String(\n  (data.execution && data.execution.error && data.execution.error.message) ||\n  JSON.stringify(data.execution || data)\n);\nconst lower = (rawMsg + ' ' + lastNode).toLowerCase();\n\nconst isYouTubeQuota = /quotaexceeded|uploadlimitexceeded|resource_exhausted/.test(lower);\nconst isAuth = /\\b401\\b|invalid_grant|unauthenticated|unauthorized|token expired|invalid credentials/.test(lower);\nconst isGroqBusy = /groq|\\b429\\b|rate.?limit|too many requests|ratelimitexceeded/.test(lower);\nconst isDrive = /\\b404\\b|\\b403\\b|file not found|not found|permission denied|insufficient|cannot access|drive/.test(lower);\n\nlet reason;\nlet nextStep;\nif (isYouTubeQuota) {\n  reason = \"YouTube's daily upload limit has been reached.\";\n  nextStep = 'Please try again tomorrow.';\n} else if (isAuth) {\n  reason = 'The YouTube or Google Drive connection expired.';\n  nextStep = 'Please ask the admin to reconnect the account.';\n} else if (isGroqBusy) {\n  reason = 'The AI helper is temporarily busy.';\n  nextStep = 'Please resubmit in a minute.';\n} else if (isDrive) {\n  reason = 'Could not open the video or thumbnail from Google Drive.';\n  nextStep = 'Please check the file and submit the form again.';\n} else {\n  reason = 'Something unexpected went wrong while processing this video.';\n  nextStep = 'Please ask the admin to check.';\n}\n\nconst text =\n  `<b>Oops — something needs attention</b>\\n\\n` +\n  `<b>What went wrong:</b> ${reason}\\n` +\n  `<b>What to do next:</b> ${nextStep}\\n\\n` +\n  `<i>Ref: #${execId}</i>`;\n\nreturn [{ json: { text: text.slice(0, 4000), is_quota: isYouTubeQuota || isGroqBusy } }];"
       },
-      "id": "68aa485a-1851-53c8-9c5f-f16181283541",
+      "id": "03ec8c41-106e-41f5-b908-57b58094687e",
       "name": "Format Error Message",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        520,
-        4920
+        528,
+        5328
       ]
     },
     {
       "parameters": {
-        "resource": "message",
-        "operation": "sendMessage",
         "chatId": "={{ $('WF4b Config').first().json.GROUP_CHAT_ID }}",
         "text": "={{ $json.text }}",
         "additionalFields": {
@@ -4233,20 +4248,47 @@
           "parse_mode": "HTML"
         }
       },
-      "id": "e4466074-9b5b-5655-b5b2-67aad24f124e",
+      "id": "e2103706-94aa-4c18-900f-31ff3169ff4f",
       "name": "Telegram: Error Alert",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        780,
-        4920
+        784,
+        5328
       ],
+      "webhookId": "7dd29107-29b0-535b-902f-06a4bd866490",
       "credentials": {
         "telegramApi": {
           "id": "",
-          "name": "Telegram Bot API (REPLACE)"
+          "name": "Telegram account (REPLACE)"
         }
       }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Gates YouTube videos.list polling using workflow static data (persists on active/published runs).\n// After an error, pauses polling for 6 hours (TRACKER_COOLDOWN_HOURS) without affecting conflict reminders.\nconst staticData = $getWorkflowStaticData('global');\nconst nowMs = Date.now();\nconst cooldownUntil = Number(staticData.yt_tracker_cooldown_until || 0);\n\nif (cooldownUntil > nowMs) {\n  const minsLeft = Math.ceil((cooldownUntil - nowMs) / 60000);\n  console.log(`YouTube tracker on cooldown for ${minsLeft} more minute(s). Skipping videos.list poll.`);\n  return [];\n}\n\nreturn $input.all();"
+      },
+      "id": "62ba9974-0d60-50b9-adcd-e0b0e11f93ba",
+      "name": "Check Tracker Cooldown",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        528,
+        4368
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Sets a 6-hour pause on YouTube tracker polling and passes ONLY the 1st error to Telegram\n// until a subsequent successful videos.list call resets the alert flag.\nlet cfg = {};\ntry { cfg = $('WF4a Config').first().json || {}; } catch (e) {}\nconst COOLDOWN_HOURS = Number(cfg.TRACKER_COOLDOWN_HOURS || 6);\n\nconst staticData = $getWorkflowStaticData('global');\nconst nowMs = Date.now();\nconst alreadyAlerted = Boolean(staticData.yt_tracker_alerted);\n\n// Extend/set cooldown window on every error\nstaticData.yt_tracker_cooldown_until = nowMs + COOLDOWN_HOURS * 60 * 60 * 1000;\n\nconst raw = $input.first().json || {};\nconst msg = JSON.stringify(raw);\nconst isQuota = /quotaexceeded|resource_exhausted|uploadlimitexceeded/i.test(msg);\nconst isAuth = /\\b401\\b|invalid_grant|unauthenticated|unauthorized|token expired/i.test(msg);\n\nlet error_reason = 'Something unexpected went wrong while checking YouTube.';\nlet next_step = `Checking is paused for ${COOLDOWN_HOURS} hours, then we will try again automatically.`;\nif (isQuota) {\n  error_reason = \"YouTube's daily limit has been reached.\";\n  next_step = `Checking is paused for ${COOLDOWN_HOURS} hours to protect your quota. We will try again automatically.`;\n} else if (isAuth) {\n  error_reason = 'The YouTube connection expired.';\n  next_step = `Please ask the admin to reconnect the YouTube account. Checking is paused for ${COOLDOWN_HOURS} hours.`;\n}\n\nstaticData.yt_tracker_last_error = error_reason;\n\n// Block repeat Telegram pings until a successful videos.list call resets yt_tracker_alerted\nif (alreadyAlerted) {\n  return [];\n}\n\nstaticData.yt_tracker_alerted = true;\nconst cooldownUntilIst = new Date(staticData.yt_tracker_cooldown_until + 5.5 * 3600 * 1000)\n  .toISOString()\n  .replace('T', ' ')\n  .slice(0, 16) + ' IST';\n\nreturn [{\n  json: {\n    error_reason,\n    next_step,\n    cooldown_hours: COOLDOWN_HOURS,\n    cooldown_until_ist: cooldownUntilIst,\n    is_quota_error: isQuota,\n  }\n}];"
+      },
+      "id": "584b0fbd-60d3-54f6-987c-fc2d2780f26a",
+      "name": "Set Cooldown & Alert Once",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        4544
+      ]
     }
   ],
   "pinData": {},
@@ -5259,17 +5301,6 @@
         ]
       ]
     },
-    "Check Tracker Cooldown": {
-      "main": [
-        [
-          {
-            "node": "Get Scheduled Videos (Tracker)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Get Scheduled Videos (Tracker)": {
       "main": [
         [
@@ -5332,17 +5363,6 @@
         ]
       ]
     },
-    "Set Cooldown & Alert Once": {
-      "main": [
-        [
-          {
-            "node": "Telegram Tracker Error",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Get Waiting Conflicts": {
       "main": [
         [
@@ -5397,16 +5417,41 @@
           }
         ]
       ]
+    },
+    "Check Tracker Cooldown": {
+      "main": [
+        [
+          {
+            "node": "Get Scheduled Videos (Tracker)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Cooldown & Alert Once": {
+      "main": [
+        [
+          {
+            "node": "Telegram Tracker Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
   "settings": {
     "executionOrder": "v1",
-    "timezone": "Asia/Kolkata"
+    "binaryMode": "separate",
+    "availableInMCP": true
   },
-  "versionId": "72446bde-5314-5eb9-8e19-58e414516e78",
+  "versionId": "62c5b56d-5c38-5bec-93dd-24f13dd7fa1e",
   "meta": {
     "templateCredsSetupCompleted": false
   },
+  "nodeGroups": [],
+  "id": "4j3yzYdlB8V9E2sS",
   "tags": []
 }

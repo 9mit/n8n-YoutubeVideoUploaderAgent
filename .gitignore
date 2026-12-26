@@ -1,6 +1,4 @@
-# ==============================================================================
-# Secrets & Environment Files (NEVER COMMIT)
-# ==============================================================================
+# Environment & Credential Files
 .env
 .env.*
 !.env.example
@@ -12,16 +10,12 @@ credentials*.json
 client_secret*.json
 token*.json
 
-# ==============================================================================
-# Live n8n Exports Containing Personal IDs / Credential References (NEVER COMMIT)
-# ==============================================================================
+# Local Workflow Exports
+*.local.json
 yt-n8n-automation/(downloaded).json
-yt-n8n-automation/fixed_workflow.json
-yt-n8n-automation/fixed_workflow_plain_tg.json
+yt-n8n-automation/fixed_workflow*.json
 
-# ==============================================================================
-# Tutorial Video & Media Assets (Excluded by request — do not commit)
-# ==============================================================================
+# Local Media & Generated Assets
 n8n-workflow-masterclass/
 *.mp4
 *.mp3
@@ -31,9 +25,7 @@ n8n-workflow-masterclass/
 *.mkv
 *.avi
 
-# ==============================================================================
-# Python / Editor / OS Noise
-# ==============================================================================
+# Python / Editor / OS
 __pycache__/
 *.py[cod]
 .venv/
