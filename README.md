@@ -25,7 +25,8 @@ Hands-off team YouTube publishing automation built as a **single importable n8n 
    - Single `Telegram Trigger` (`callback_query`), `tg_seen_updates` dedupe, admin ID verification, atomic `waiting → resolved` lock.
    - Auto-shifts runner-up to the **next open day at the same time** (updates slot row only if already uploaded to avoid wasting 1,600 YouTube quota units!).
 5. **Lane 4 — Live Tracker & Reminders (`WF4a`):**
-   - Every 30 minutes (`IST`): batches up to 50 IDs per `videos.list` (1 unit) to announce **LIVE** videos, and sends `< 2 hr` unresolved conflict reminders.
+   - Every 30 minutes (`IST`): `Check Tracker Cooldown` gates YouTube polling for 6 hours after an error (workflow static data, persists on active runs), batches up to 50 IDs per `videos.list` (1 unit), resets cooldown on success, and `Set Cooldown & Alert Once` prevents repeat Telegram error pings.
+   - Bottom path (unaffected by YouTube cooldown) sends `< 2 hr` unresolved conflict reminders.
 6. **Lane 5 — Global Error Alarm (`WF4b`):**
    - Translates Drive, YouTube quota, auth, Groq rate-limit, and unknown errors into friendly plain-English Telegram alerts.
 
@@ -47,7 +48,7 @@ Hands-off team YouTube publishing automation built as a **single importable n8n 
     ├── validate_workflows.py                         # Validates structure, overlaps, secrets, byte limits & Shorts logic
     ├── config.example.env                            # Non-secret ID & credential name reference
     ├── IMPORT_CHECKLIST.md                           # Step-by-step post-import setup guide
-    └── NODE_GUIDE_ELI5.md                            # Beginner-friendly guide to all 112 nodes
+    └── NODE_GUIDE_ELI5.md                            # Beginner-friendly guide to all 114 nodes
 ```
 
 *(Live exported workflow JSONs, `.env` files, and local tutorial video files are intentionally excluded via `.gitignore`.)*

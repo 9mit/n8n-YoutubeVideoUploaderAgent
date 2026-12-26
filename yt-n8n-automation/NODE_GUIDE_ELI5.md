@@ -2,7 +2,7 @@
 
 Imagine you have a magical **video-posting robot** that helps your friends put videos on YouTube without forgetting anything.
 
-This guide explains **every single one of the 112 boxes (nodes)** in [fixed_workflow_plain_tg.json](file:///n:/MYPROJECTS/YTAUTOMATION/yt-n8n-automation/fixed_workflow_plain_tg.json):
+This guide explains **every single one of the 114 boxes (nodes)** in [templates/youtube_auto_publisher_plain_tg.json](file:///n:/MYPROJECTS/YTAUTOMATION/yt-n8n-automation/templates/youtube_auto_publisher_plain_tg.json):
 - **What it does** (like telling a 5-year-old a story!)
 - **How to create it** (which box to click in n8n + the simple thing to type in)
 
@@ -397,72 +397,80 @@ Sticky notes don't *do* anything — they are just colorful signs taped on the w
 
 ---
 
-## Lane 4: The Watchman & Friendly Reminders (12 nodes)
+## Lane 4: The Watchman & Friendly Reminders (14 nodes)
 
 88. **`Every 30 Minutes (IST)`** *(Schedule Trigger)*
     - **ELI5:** An alarm clock that rings every half hour to check on the videos.
     - **How to create it:** Add **Schedule Trigger** → Interval: every `30` minutes.
 
 89. **`WF4a Config`** *(Edit Fields / Set)*
-    - **ELI5:** Holds the chat ID and the reminder timer (`120` minutes = 2 hours).
-    - **How to create it:** Add **Edit Fields (Set)** → `GROUP_CHAT_ID`, `REMINDER_WINDOW_MINUTES` (`120`), `DEFAULT_TIMEZONE` (`Asia/Kolkata`).
+    - **ELI5:** Holds the chat ID, the reminder timer (`120` minutes = 2 hours), and the nap timer (`6` hours after a YouTube error).
+    - **How to create it:** Add **Edit Fields (Set)** → `GROUP_CHAT_ID`, `REMINDER_WINDOW_MINUTES` (`120`), `TRACKER_COOLDOWN_HOURS` (`6`), `DEFAULT_TIMEZONE` (`Asia/Kolkata`).
 
-90. **`Get Scheduled Videos (Tracker)`** *(Data Table — Row → Get)*
+90. **`Check Tracker Cooldown`** *(Code — JavaScript)*
+    - **ELI5:** A sleepy gatekeeper! If YouTube sneezed recently, it tells the top path *"Shh, nap for 6 hours!"* while still letting the bottom conflict reminders run right on time.
+    - **How to create it:** Add **Code** → checks `$getWorkflowStaticData('global').yt_tracker_cooldown_until`; returns `[]` during cooldown or `$input.all()` when awake.
+
+91. **`Get Scheduled Videos (Tracker)`** *(Data Table — Row → Get)*
     - **ELI5:** Looks in the big notebook for videos still sleeping as `scheduled`.
     - **How to create it:** Add **Data Table** → `Row` → `Get` → Table: `scheduled_videos` → Filter: `status = scheduled` → **Return All: ON**.
 
-91. **`Batch Video IDs (50 max)`** *(Code)*
+92. **`Batch Video IDs (50 max)`** *(Code)*
     - **ELI5:** Ties up to 50 video IDs in one tiny rubber-band bundle so YouTube only charges us **1 tiny coin (quota unit)** to check all of them!
     - **How to create it:** Add **Code** → chunk `youtube_video_id` list into groups of 50.
 
-92. **`YouTube videos.list (1 unit)`** *(HTTP Request)*
+93. **`YouTube videos.list (1 unit)`** *(HTTP Request)*
     - **ELI5:** Asks YouTube: *"Psst! Did any of these videos wake up and turn public yet?"*
     - **How to create it:** Add **HTTP Request** → `GET https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id={{ encodeURIComponent($json.ids_csv) }}` → Predefined Auth: `YouTube OAuth2 API` → On Error: **Error output**.
 
-93. **`Find Newly Public Videos`** *(Code)*
-    - **ELI5:** Picks out only the videos that just woke up (`public`) and picks the right watch link (`youtube.com/shorts/` or `youtu.be/`).
-    - **How to create it:** Add **Code** → filter `v.status.privacyStatus === 'public'`, match notebook rows, build `live_url` and clean badge.
+94. **`Find Newly Public Videos`** *(Code)*
+    - **ELI5:** Clears any old cooldown nap flag (since YouTube answered nicely!), picks out only videos that just woke up (`public`), and picks the right watch link (`youtube.com/shorts/` or `youtu.be/`).
+    - **How to create it:** Add **Code** → resets `yt_tracker_cooldown_until = 0` & `yt_tracker_alerted = false`, filters `privacyStatus === 'public'`, matches notebook rows, and builds `live_url`.
 
-94. **`Mark Video Published`** *(Data Table — Row → Update)*
+95. **`Mark Video Published`** *(Data Table — Row → Update)*
     - **ELI5:** Puts a shiny **`published`** sticker on each newly awake video in the notebook so we don't announce it twice!
     - **How to create it:** Add **Data Table** → `Row` → `Update` → Table: `scheduled_videos` → Match `youtube_video_id` → set `status = published`.
 
-95. **`Telegram: Went LIVE`** *(Telegram — Send Message)*
+96. **`Telegram: Went LIVE`** *(Telegram — Send Message)*
     - **ELI5:** Throws confetti in Telegram: *"Your video is now LIVE! Go watch it!"*
     - **How to create it:** Add **Telegram** → `Send Message` → show title, `Short`/`Video`, creator, and `live_url`.
 
-96. **`Telegram Tracker Error`** *(Telegram — Send Message)*
-    - **ELI5:** If checking YouTube hiccuped, sends a calm note saying *"We'll check again in 30 minutes."*
-    - **How to create it:** Add **Telegram** → `Send Message` → wire from `YouTube videos.list (1 unit)` error output.
+97. **`Set Cooldown & Alert Once`** *(Code — JavaScript)*
+    - **ELI5:** If YouTube had a hiccup, sets a **6-hour nap** and passes **only the very first error** to Telegram so your phone never gets spammed with repeat error pings!
+    - **How to create it:** Add **Code** → sets `yt_tracker_cooldown_until` (`+6h`), checks `yt_tracker_alerted`, returns `[]` if already alerted, else outputs plain-English `error_reason` + `next_step`.
 
-97. **`Get Waiting Conflicts`** *(Data Table — Row → Get)*
-    - **ELI5:** Peeks in the fight notebook for any fights still marked `waiting`.
+98. **`Telegram Tracker Error`** *(Telegram — Send Message)*
+    - **ELI5:** Sends one calm note saying why YouTube checking paused for 6 hours and when it will try again.
+    - **How to create it:** Add **Telegram** → `Send Message` → wire from `Set Cooldown & Alert Once` (confirm bot credential is set!).
+
+99. **`Get Waiting Conflicts`** *(Data Table — Row → Get)*
+    - **ELI5:** Peeks in the fight notebook for any fights still marked `waiting` (unaffected by YouTube cooldown!).
     - **How to create it:** Add **Data Table** → `Row` → `Get` → Table: `pending_conflicts` → Filter: `status = waiting` → **Return All: ON**.
 
-98. **`Find Urgent Conflicts (<2h)`** *(Code)*
-    - **ELI5:** Checks the clock! If a waiting fight is going live in **less than 2 hours**, raises its hand!
-    - **How to create it:** Add **Code** → compute minutes until `target_date + target_time (+05:30)` and emit rows with `0 < minsLeft <= 120`.
+100. **`Find Urgent Conflicts (<2h)`** *(Code)*
+     - **ELI5:** Checks the clock! If a waiting fight is going live in **less than 2 hours**, raises its hand!
+     - **How to create it:** Add **Code** → compute minutes until `target_date + target_time (+05:30)` and emit rows with `0 < minsLeft <= 120`.
 
-99. **`Telegram Unresolved Reminder`** *(Telegram — Send Message)*
-    - **ELI5:** Sends a friendly tap on the shoulder: *"Hey! Decision needed soon — scroll up and tap a button!"*
-    - **How to create it:** Add **Telegram** → `Send Message` → show time slot and minutes left.
+101. **`Telegram Unresolved Reminder`** *(Telegram — Send Message)*
+     - **ELI5:** Sends a friendly tap on the shoulder: *"Hey! Decision needed soon — scroll up and tap a button!"*
+     - **How to create it:** Add **Telegram** → `Send Message` → show time slot and minutes left.
 
 ---
 
 ## Lane 5: The Oopsie Bell (Error Alarm — 4 nodes)
 
-100. **`Error Trigger`** *(Error Trigger)*
+102. **`Error Trigger`** *(Error Trigger)*
      - **ELI5:** A big smoke detector! If anything inside the factory trips and falls, this bell rings automatically.
      - **How to create it:** Add **Error Trigger** (no settings needed!).
 
-101. **`WF4b Config`** *(Edit Fields / Set)*
+103. **`WF4b Config`** *(Edit Fields / Set)*
      - **ELI5:** Tells the oopsie bell which Telegram chat to text.
      - **How to create it:** Add **Edit Fields (Set)** → turn ON **Include Other Input Fields** → `GROUP_CHAT_ID` + `DEFAULT_TIMEZONE`.
 
-102. **`Format Error Message`** *(Code)*
+104. **`Format Error Message`** *(Code)*
      - **ELI5:** Translates scary computer error messages into calm, helpful everyday sentences (Drive problem, YouTube full, expired login, AI busy, or unexpected oopsie) with a tiny `Ref: #123` at the bottom.
      - **How to create it:** Add **Code** → match quota / auth / Groq / Drive / fallback and output `text`.
 
-103. **`Telegram: Error Alert`** *(Telegram — Send Message)*
+105. **`Telegram: Error Alert`** *(Telegram — Send Message)*
      - **ELI5:** Sends the calm, helpful *"Oops — something needs attention"* text to Telegram!
      - **How to create it:** Add **Telegram** → `Send Message` → Text: `{{ $json.text }}`.

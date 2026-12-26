@@ -2241,11 +2241,76 @@ return [
         sticky(
             "Lane 4 - WF4a Live Tracker",
             "## LANE 4: WF4a — Live Tracker & Unresolved Conflict Reminders (Every 30 min, IST)\n"
-            "Top path batches up to 50 `scheduled` IDs per `videos.list` (1 unit), announces **LIVE** (`youtube.com/shorts/` vs `youtu.be/`), and marks `published`.\n"
-            "Bottom path pings Telegram for `waiting` conflicts `< 2 hrs` before their scheduled slot.",
-            0, 3760, 1140, 130, 4,
+            "Top path checks `Check Tracker Cooldown` (6h pause on error using workflow static data), batches up to 50 `scheduled` IDs per `videos.list` (1 unit), resets cooldown on success, announces **LIVE** (`youtube.com/shorts/` vs `youtu.be/`), and alerts **only once** on error via `Set Cooldown & Alert Once`.\n"
+            "Bottom path (unaffected by YouTube cooldown) pings Telegram for `waiting` conflicts `< 2 hrs` before slot.",
+            0, 3760, 1280, 130, 4,
         )
     )
+
+    check_cooldown_js = r"""// Gates YouTube videos.list polling using workflow static data (persists on active/published runs).
+// After an error, pauses polling for 6 hours (TRACKER_COOLDOWN_HOURS) without affecting conflict reminders.
+const staticData = $getWorkflowStaticData('global');
+const nowMs = Date.now();
+const cooldownUntil = Number(staticData.yt_tracker_cooldown_until || 0);
+
+if (cooldownUntil > nowMs) {
+  const minsLeft = Math.ceil((cooldownUntil - nowMs) / 60000);
+  console.log(`YouTube tracker on cooldown for ${minsLeft} more minute(s). Skipping videos.list poll.`);
+  return [];
+}
+
+return $input.all();"""
+
+    set_cooldown_js = r"""// Sets a 6-hour pause on YouTube tracker polling and passes ONLY the 1st error to Telegram
+// until a subsequent successful videos.list call resets the alert flag.
+let cfg = {};
+try { cfg = $('WF4a Config').first().json || {}; } catch (e) {}
+const COOLDOWN_HOURS = Number(cfg.TRACKER_COOLDOWN_HOURS || 6);
+
+const staticData = $getWorkflowStaticData('global');
+const nowMs = Date.now();
+const alreadyAlerted = Boolean(staticData.yt_tracker_alerted);
+
+// Extend/set cooldown window on every error
+staticData.yt_tracker_cooldown_until = nowMs + COOLDOWN_HOURS * 60 * 60 * 1000;
+
+const raw = $input.first().json || {};
+const msg = JSON.stringify(raw);
+const isQuota = /quotaexceeded|resource_exhausted|uploadlimitexceeded/i.test(msg);
+const isAuth = /\b401\b|invalid_grant|unauthenticated|unauthorized|token expired/i.test(msg);
+
+let error_reason = 'Something unexpected went wrong while checking YouTube.';
+let next_step = `Checking is paused for ${COOLDOWN_HOURS} hours, then we will try again automatically.`;
+if (isQuota) {
+  error_reason = "YouTube's daily limit has been reached.";
+  next_step = `Checking is paused for ${COOLDOWN_HOURS} hours to protect your quota. We will try again automatically.`;
+} else if (isAuth) {
+  error_reason = 'The YouTube connection expired.';
+  next_step = `Please ask the admin to reconnect the YouTube account. Checking is paused for ${COOLDOWN_HOURS} hours.`;
+}
+
+staticData.yt_tracker_last_error = error_reason;
+
+// Block repeat Telegram pings until a successful videos.list call resets yt_tracker_alerted
+if (alreadyAlerted) {
+  return [];
+}
+
+staticData.yt_tracker_alerted = true;
+const cooldownUntilIst = new Date(staticData.yt_tracker_cooldown_until + 5.5 * 3600 * 1000)
+  .toISOString()
+  .replace('T', ' ')
+  .slice(0, 16) + ' IST';
+
+return [{
+  json: {
+    error_reason,
+    next_step,
+    cooldown_hours: COOLDOWN_HOURS,
+    cooldown_until_ist: cooldownUntilIst,
+    is_quota_error: isQuota,
+  }
+}];"""
 
     batch_ids_js = r"""const rows = $input.all().map(i => i.json).filter(r => r && r.youtube_video_id);
 const chunks = [];
@@ -2255,7 +2320,15 @@ for (let i = 0; i < rows.length; i += 50) {
 }
 return chunks;"""
 
-    find_live_js = r"""const resp = $input.first().json || {};
+    find_live_js = r"""// Reset any active YouTube tracker cooldown / alert flag upon a successful videos.list call
+const staticData = $getWorkflowStaticData('global');
+if (staticData.yt_tracker_cooldown_until || staticData.yt_tracker_alerted) {
+  staticData.yt_tracker_cooldown_until = 0;
+  staticData.yt_tracker_alerted = false;
+  staticData.yt_tracker_last_error = '';
+}
+
+const resp = $input.first().json || {};
 const items = Array.isArray(resp.items) ? resp.items : [];
 const scheduledRows = $('Get Scheduled Videos (Tracker)').all().map(i => i.json);
 const live = [];
@@ -2268,10 +2341,10 @@ for (const v of items) {
       ? `${Math.floor(Math.round(dur) / 60)}:${String(Math.round(dur) % 60).padStart(2, '0')}`
       : '';
     const badge = fmt === 'short'
-      ? `[SHORT${lbl ? ' • ' + lbl : ''}]`
-      : fmt === 'normal'
-        ? `[VIDEO${lbl ? ' • ' + lbl : ''}]`
-        : `[FORMAT CHECK${lbl ? ' • ' + lbl : ''}]`;
+      ? `Short${lbl ? ' (' + lbl + ')' : ''}`
+      : fmt === 'borderline_short'
+        ? `Vertical video${lbl ? ' (' + lbl + ')' : ''}`
+        : `Video${lbl ? ' (' + lbl + ')' : ''}`;
     const urlPrefix = fmt === 'short' ? 'https://youtube.com/shorts/' : 'https://youtu.be/';
     live.push({
       json: {
@@ -2324,17 +2397,19 @@ return urgent;"""
             [
                 ("GROUP_CHAT_ID", "REPLACE_WITH_GROUP_CHAT_ID", "string"),
                 ("REMINDER_WINDOW_MINUTES", 120, "number"),
+                ("TRACKER_COOLDOWN_HOURS", 6, "number"),
                 ("DEFAULT_TIMEZONE", "Asia/Kolkata", "string"),
             ],
             260, 3950, keep_other=False,
         ),
+        code_node("Check Tracker Cooldown", check_cooldown_js, 520, 3950),
         dt_get(
             "Get Scheduled Videos (Tracker)",
             "scheduled_videos",
             [("status", "eq", "scheduled")],
-            520, 3950, return_all=True, always_output=True,
+            780, 3950, return_all=True, always_output=True,
         ),
-        code_node("Batch Video IDs (50 max)", batch_ids_js, 780, 3950),
+        code_node("Batch Video IDs (50 max)", batch_ids_js, 1040, 3950),
         {
             "parameters": {
                 "method": "GET",
@@ -2347,31 +2422,32 @@ return urgent;"""
             "name": "YouTube videos.list (1 unit)",
             "type": "n8n-nodes-base.httpRequest",
             "typeVersion": 4.2,
-            "position": [1040, 3950],
+            "position": [1300, 3950],
             "onError": "continueErrorOutput",
             "credentials": {
                 "youTubeOAuth2Api": {"id": "", "name": "YouTube OAuth2 API (REPLACE)"}
             },
         },
-        code_node("Find Newly Public Videos", find_live_js, 1300, 3950),
+        code_node("Find Newly Public Videos", find_live_js, 1560, 3950),
         dt_update(
             "Mark Video Published",
             "scheduled_videos",
             [("youtube_video_id", "eq", "={{ $json.youtube_video_id }}")],
             {"status": "published"},
-            1560, 3950,
+            1820, 3950,
         ),
         telegram_send(
             "Telegram: Went LIVE",
             "={{ $('WF4a Config').first().json.GROUP_CHAT_ID }}",
-            "={{ '<b>Went LIVE on YouTube!</b> ' + $('Find Newly Public Videos').item.json.format_badge + '\\nTitle: ' + $('Find Newly Public Videos').item.json.title + '\\nBy: ' + $('Find Newly Public Videos').item.json.uploader + '\\nLink: ' + $('Find Newly Public Videos').item.json.live_url }}",
-            1820, 3950,
+            "={{ '<b>Your video is now LIVE!</b>\\nTitle: ' + $('Find Newly Public Videos').item.json.title + ' (' + $('Find Newly Public Videos').item.json.format_badge + ')\\nBy: ' + $('Find Newly Public Videos').item.json.uploader + '\\nWatch: ' + $('Find Newly Public Videos').item.json.live_url }}",
+            2080, 3950,
         ),
+        code_node("Set Cooldown & Alert Once", set_cooldown_js, 1560, 4140),
         telegram_send(
             "Telegram Tracker Error",
             "={{ $('WF4a Config').first().json.GROUP_CHAT_ID }}",
-            "={{ '<b>Live Tracker API Warning</b>\\nCould not check videos.list (no blind retry performed).\\nDetails: ' + String(($json.error && $json.error.message) || JSON.stringify($json)).slice(0, 400) }}",
-            1300, 4140,
+            "={{ '<b>Quick hiccup checking live videos</b>\\n\\n<b>What went wrong:</b> ' + $json.error_reason + '\\n<b>What to do next:</b> ' + $json.next_step + '\\n\\n<i>Next check after: ' + $json.cooldown_until_ist + '</i>' }}",
+            1820, 4140,
         ),
         dt_get(
             "Get Waiting Conflicts",
@@ -2383,20 +2459,22 @@ return urgent;"""
         telegram_send(
             "Telegram Unresolved Reminder",
             "={{ $('WF4a Config').first().json.GROUP_CHAT_ID }}",
-            "={{ '<b>Unresolved Conflict Reminder</b>\\nConflict ID: <code>' + $json.conflict_id + '</code>\\nSlot: ' + $json.target_date + ' ' + $json.target_time + ' IST\\nTime left: <b>' + $json.minutes_left + ' minutes</b>\\nPlease scroll up and tap Keep Existing or Use New.' }}",
+            "={{ '<b>Friendly reminder — please pick a video soon</b>\\nTime slot: ' + $json.target_date + ' at ' + $json.target_time + ' IST\\nGoing live in about <b>' + $json.minutes_left + ' minutes</b>.\\n\\n<b>What to do next:</b> Please scroll up to the conflict message and tap <b>Keep Existing</b> or <b>Use New</b>.' }}",
             1040, 4320,
         ),
     ])
 
     connect(conns, "Every 30 Minutes (IST)", "WF4a Config")
-    connect(conns, "WF4a Config", "Get Scheduled Videos (Tracker)")
+    connect(conns, "WF4a Config", "Check Tracker Cooldown")
     connect(conns, "WF4a Config", "Get Waiting Conflicts")
+    connect(conns, "Check Tracker Cooldown", "Get Scheduled Videos (Tracker)")
     connect(conns, "Get Scheduled Videos (Tracker)", "Batch Video IDs (50 max)")
     connect(conns, "Batch Video IDs (50 max)", "YouTube videos.list (1 unit)")
     connect(conns, "YouTube videos.list (1 unit)", "Find Newly Public Videos", src_idx=0)
-    connect(conns, "YouTube videos.list (1 unit)", "Telegram Tracker Error", src_idx=1)
+    connect(conns, "YouTube videos.list (1 unit)", "Set Cooldown & Alert Once", src_idx=1)
     connect(conns, "Find Newly Public Videos", "Mark Video Published")
     connect(conns, "Mark Video Published", "Telegram: Went LIVE")
+    connect(conns, "Set Cooldown & Alert Once", "Telegram Tracker Error")
     connect(conns, "Get Waiting Conflicts", "Find Urgent Conflicts (<2h)")
     connect(conns, "Find Urgent Conflicts (<2h)", "Telegram Unresolved Reminder")
 
